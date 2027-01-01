@@ -42,7 +42,7 @@ const blocks: { title: string; groups: { title?: string; items: Item[] }[] }[] =
       {
         items: [
           ['fastapi', 'FastAPI'],
-          ['agents', 'Agentes IA', 'Agentes de IA'],
+          ['agents', 'Agentes de IA'],
           ['rag', 'RAG'],
           ['langchain', 'LangChain'],
           ['langgraph', 'LangGraph'],
@@ -172,15 +172,15 @@ const blocks: { title: string; groups: { title?: string; items: Item[] }[] }[] =
   }
 
   .name {
-    display: block;
-    /* ocupa metade do vão de cada lado, então nomes vizinhos nunca se tocam */
-    margin: 0.625rem calc(var(--gap) / -2) 0;
+    /* centrado no ícone mesmo quando o nome é mais largo que ele */
+    display: grid;
+    justify-content: center;
+    margin-top: 0.625rem;
     color: var(--text-ash);
     font-family: var(--mono);
     font-size: var(--text-label);
     line-height: 1.3;
     letter-spacing: 0.06em;
-    text-align: center;
     text-transform: uppercase;
     white-space: nowrap;
   }
