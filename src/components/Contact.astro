@@ -76,13 +76,13 @@ const hatch = Array.from({ length: 13 }, (_, i) => {
     bottom: calc(clamp(76px, 10vw, 150px) * 1.02);
     left: calc(50% - 0.75px);
     width: 1.5px;
-    background: var(--bone);
+    background: var(--text-bone);
   }
 
   svg {
     width: 100%;
-    fill: var(--ink);
-    stroke: var(--bone);
+    fill: var(--bg-ink);
+    stroke: var(--text-bone);
     stroke-width: 1.8;
     stroke-linecap: round;
     stroke-linejoin: round;
@@ -117,8 +117,8 @@ const hatch = Array.from({ length: 13 }, (_, i) => {
     }
 
     .email:hover {
-      background: var(--bone);
-      color: var(--ink);
+      background: var(--text-bone);
+      color: var(--bg-ink);
     }
   }
 </style>

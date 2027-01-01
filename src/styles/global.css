@@ -1,16 +1,20 @@
 :root {
-  --ink: #070607;
-  --ink-plum: #130710;
-  --plum: #2a1326;
-  --blood: #8e0303;
-  --bone: #e8e2d4;
-  --ash: #a8a199;
-  --blood-text: #d8555a;
-  --plum-text: #a98bb8;
+  /* cerca de 75% neutros, 15% carmesim, 10% ameixa e ponte */
+  --bg-ink: #080708;
+  --surface-soot: #141114;
+  --border-gutter: #2b2428;
+  --text-bone: #e8e2d8;
+  --text-ash: #a69e96;
+  --accent-crimson: #8f161e;
+  /* 3.9:1 sobre ink: só traço, fio e sublinhado, nunca texto */
+  --accent-crimson-ink: #c9363f;
+  --accent-plum: #4a2347;
+  --accent-plum-ink: #a785a6;
+  --bridge-wine: #5b1f33;
 
   /* frente e fundo do contexto: .paper inverte */
-  --fg: var(--bone);
-  --bg: var(--ink);
+  --fg: var(--text-bone);
+  --bg: var(--bg-ink);
 
   --gothic: 'Grenze Gotisch Variable', serif;
   --sans: 'Archivo Variable', sans-serif;
@@ -41,16 +45,16 @@
 }
 
 html {
-  background: var(--ink);
+  background: var(--bg-ink);
   color-scheme: dark;
   -webkit-text-size-adjust: 100%;
-  scrollbar-color: var(--bone) var(--ink);
+  scrollbar-color: var(--text-bone) var(--bg-ink);
 }
 
 body {
   overflow-x: clip;
-  background: url('../assets/grain.png') var(--ink);
-  color: var(--bone);
+  background: url('../assets/grain.png') var(--bg-ink);
+  color: var(--text-bone);
   font: 400 var(--text-body) / 1.55 var(--sans);
 }
 
@@ -96,8 +100,8 @@ a {
 }
 
 ::selection {
-  background: var(--blood);
-  color: var(--bone);
+  background: var(--accent-crimson);
+  color: var(--text-bone);
 }
 
 :focus-visible {

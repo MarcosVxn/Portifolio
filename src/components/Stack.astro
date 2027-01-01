@@ -78,18 +78,18 @@ const tear = `polygon(${[
     content: '';
     position: absolute;
     inset: calc(var(--tear) * -0.7) 0;
-    background: var(--blood);
+    background: var(--accent-crimson);
     clip-path: var(--shape);
     transform: scaleX(-1);
   }
 
   .paper {
-    --fg: var(--ink);
-    --bg: var(--bone);
+    --fg: var(--bg-ink);
+    --bg: var(--text-bone);
     position: relative;
     padding: clamp(4rem, 8vw, 7rem) var(--page);
-    background: var(--bone);
-    color: var(--ink);
+    background: var(--text-bone);
+    color: var(--bg-ink);
     clip-path: var(--shape);
   }
 
@@ -103,8 +103,8 @@ const tear = `polygon(${[
     width: fit-content;
     margin-bottom: 1.25rem;
     padding: 0.15em 0.5em 0.25em;
-    background: var(--blood);
-    color: var(--bone);
+    background: var(--accent-crimson);
+    color: var(--text-bone);
     rotate: -1.5deg;
   }
 
@@ -125,8 +125,8 @@ const tear = `polygon(${[
   .radar {
     margin-top: clamp(3rem, 6vw, 5rem);
     padding: clamp(1.25rem, 2.6vw, 2.5rem);
-    background: var(--plum);
-    color: var(--bone);
+    background: var(--accent-plum);
+    color: var(--text-bone);
   }
 
   dl {
@@ -136,7 +136,7 @@ const tear = `polygon(${[
   }
 
   dt {
-    color: var(--plum-text);
+    color: var(--accent-plum-ink);
   }
 
   li::first-letter,

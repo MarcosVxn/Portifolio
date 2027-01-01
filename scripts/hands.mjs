@@ -3,18 +3,19 @@
 import sharp from 'sharp';
 
 const OUT = 'src/assets/hero/';
-const BONE = [0xe8, 0xe2, 0xd4];
+const BONE = [0xe8, 0xe2, 0xd8];
 const WIDTH = 2000;
 
 // src: recorte IIIF (x,y,largura,altura) do original. turn: giro em graus.
 // outline: contorno no papel em volta do braço, em px do recorte já girado, para tirar as figuras vizinhas.
 // levels: [papel, tinta] em 0-255. Acima de papel fica transparente, abaixo de tinta fica opaco.
+// A esquerda é mais carregada no original: os níveis dela foram abertos até o peso do traço empatar com a direita.
 const hands = [
   {
     name: 'hand-left',
     src: 'https://iiif.micr.io/EPPJA/780,880,640,1560/max/0/default.jpg',
     turn: -90,
-    levels: [165, 70],
+    levels: [168, 42],
     outline: [[150, 60], [420, 60], [520, 180], [760, 250], [1020, 320], [1100, 220], [1230, 180], [1340, 178], [1372, 192], [1400, 203], [1445, 290], [1475, 370], [1475, 440], [1380, 500], [1180, 560], [900, 570], [520, 540], [150, 540]],
   },
   {

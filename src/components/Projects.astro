@@ -123,8 +123,8 @@ const projects: Project[] = [
     gap: 0.9rem;
     min-width: 0;
     padding: clamp(1.25rem, 2.2vw, 2.25rem);
-    border: 3px solid var(--bone);
-    background: var(--ink);
+    border: 3px solid var(--text-bone);
+    background: var(--bg-ink);
   }
 
   h3 {
@@ -132,13 +132,13 @@ const projects: Project[] = [
   }
 
   .meta {
-    color: var(--plum-text);
+    color: var(--accent-plum-ink);
   }
 
   .tech {
     margin-top: auto;
     padding-top: 0.5rem;
-    color: var(--ash);
+    color: var(--text-ash);
   }
 
   .links {
@@ -154,14 +154,14 @@ const projects: Project[] = [
   }
 
   .panel--indutime article {
-    --fg: var(--ink);
-    --bg: var(--bone);
+    --fg: var(--bg-ink);
+    --bg: var(--text-bone);
     gap: 1.15rem;
     padding-block: max(2rem, 2.2vw);
     border: 0;
-    background: var(--bone);
-    color: var(--ink);
-    box-shadow: var(--drop) var(--drop) 0 var(--blood);
+    background: var(--text-bone);
+    color: var(--bg-ink);
+    box-shadow: var(--drop) var(--drop) 0 var(--accent-crimson);
   }
 
   .panel--indutime article > p:not(.caps, .links) {
@@ -175,11 +175,11 @@ const projects: Project[] = [
   }
 
   .panel--indutime .meta {
-    color: var(--blood);
+    color: var(--accent-crimson);
   }
 
   .panel--indutime .tech {
-    color: var(--ink);
+    color: var(--bg-ink);
   }
 
   /* retícula em corte seco no canto, sempre acima da primeira linha de texto */
@@ -195,12 +195,12 @@ const projects: Project[] = [
   }
 
   .panel--indutime article::before {
-    color: var(--ink);
+    color: var(--bg-ink);
   }
 
   .panel--vitrinni article,
   .panel--jester article {
-    background: var(--ink-plum);
+    background: var(--surface-soot);
   }
 
   .panel--jester article {
@@ -210,7 +210,7 @@ const projects: Project[] = [
   .panel--jester article::before {
     width: 11rem;
     height: 7rem;
-    color: var(--plum-text);
+    color: var(--accent-plum-ink);
   }
 
   .stamp {
@@ -218,8 +218,8 @@ const projects: Project[] = [
     top: 1.25rem;
     right: 1rem;
     padding: 0.35em 0.7em;
-    border: 3px solid var(--bone);
-    background: var(--blood);
+    border: 3px solid var(--text-bone);
+    background: var(--accent-crimson);
     font-size: var(--text-lead);
     font-weight: 750;
     rotate: 5deg;
@@ -249,12 +249,12 @@ const projects: Project[] = [
   @media (hover: hover) and (pointer: fine) {
     .panel:hover .is-link:not(:active) {
       transform: translate(-4px, -4px);
-      box-shadow: 4px 4px 0 var(--blood);
+      box-shadow: 4px 4px 0 var(--accent-crimson);
     }
 
     .panel--indutime:hover .is-link:not(:active) {
       transform: rotate(-0.6deg);
-      box-shadow: var(--drop) var(--drop) 0 var(--blood);
+      box-shadow: var(--drop) var(--drop) 0 var(--accent-crimson);
     }
   }
 
