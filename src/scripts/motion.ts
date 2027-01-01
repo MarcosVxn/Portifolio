@@ -7,9 +7,18 @@ const root = document.documentElement;
 const all = <T extends Element>(selector: string) => gsap.utils.toArray<T>(selector);
 
 gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', (context) => {
+  // as mãos se afastam com o scroll, o fio estica junto e arrebenta aos 30% do hero
   const scrub = { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true };
   gsap.to('.hand-wrap--left', { xPercent: -30, ease: 'none', scrollTrigger: scrub });
   gsap.to('.hand-wrap--right', { xPercent: 30, ease: 'none', scrollTrigger: scrub });
+  // 44vw de fio mais 16.5vw (30% de 55vw) de cada lado
+  gsap.to('.thread', { scaleX: 1.75, ease: 'none', scrollTrigger: scrub });
+  gsap.to('.thread i', {
+    scaleX: 0,
+    duration: 0.16,
+    ease: 'power4.out',
+    scrollTrigger: { trigger: '.hero', start: '30% top', toggleActions: 'play none none reverse' },
+  });
 
   // projetos: cada painel é impresso da esquerda para a direita, uma vez
   const panels = all<HTMLElement>('.panel');
@@ -70,57 +79,25 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', (context) => {
 });
 
 function enterHero() {
-  const [left, right] = all<HTMLElement>('.hand');
-  const [leftTip, rightTip] = all<SVGElement>('.tip');
-  const origin = document.querySelector('.hero')!.getBoundingClientRect();
-  const at = (tip: Element) => {
-    const { x, y } = tip.getBoundingClientRect();
-    return { x: x - origin.x, y: y - origin.y };
-  };
+  const hands = all<HTMLElement>('.hand');
   const pose = (hand: HTMLElement) => {
     const m = new DOMMatrix(getComputedStyle(hand).transform);
     return { x: m.e, y: m.f, rotation: (Math.atan2(m.b, m.a) * 180) / Math.PI };
   };
 
-  // mede o quadro inicial (html.anim) e depois o final (só CSS)
-  const from = { left: pose(left), right: pose(right), a: at(leftTip), b: at(rightTip) };
+  // html.anim é o quadro inicial e o CSS sem ela é o final: mede um, solta a classe e anima até o outro
+  const poses = hands.map(pose);
+  const { clipPath } = getComputedStyle(document.querySelector('.thread')!);
   root.classList.remove('anim');
-  const to = { a: at(leftTip), b: at(rightTip) };
 
+  // mãos, fio e nome usam a mesma curva: o fio continua preso às pontas e o nome abre entre elas
   const part = { duration: 0.95, ease: 'expo.out' };
   const PART = 0.15;
-  const SNAP = 0.3;
-  const thread = ({ a, b }: typeof to) => ({ x: a.x, y: a.y, scaleX: b.x - a.x || 1, scaleY: b.y - a.y || 1 });
-
-  // onde as pontas estão quando o fio arrebenta
-  const p = gsap.parseEase(part.ease)((SNAP - PART) / part.duration);
-  const half = {
-    x: gsap.utils.interpolate(from.b.x - from.a.x, to.b.x - to.a.x, p) / 2,
-    y: gsap.utils.interpolate(from.b.y - from.a.y, to.b.y - to.a.y, p) / 2,
-  };
-  const ends = all<SVGPathElement>('.tip path');
-  ends.forEach((path, i) => {
-    const [x, y] = i ? [-half.x, -half.y] : [half.x, half.y];
-    path.setAttribute('d', `M0 0Q${x / 2} ${y / 2 + 14} ${x} ${y}`);
-    path.style.strokeDasharray = `${path.getTotalLength()}`;
-  });
-
-  const timeline = gsap
-    .timeline({ onComplete: stopListening })
-    .set('.thread', { visibility: 'visible' }, 0)
-    .from(left, { ...from.left, ...part }, PART)
-    .from(right, { ...from.right, ...part }, PART)
-    .fromTo('.thread path', { ...thread(from), svgOrigin: '0 0' }, { ...thread(to), ...part }, PART)
-    .set('.thread', { visibility: 'hidden' }, SNAP)
-    .set('.tip', { visibility: 'visible' }, SNAP)
-    .to(ends, { strokeDashoffset: (_, path: SVGPathElement) => path.getTotalLength(), duration: 0.25, ease: 'power3.out' }, SNAP)
-    .set('.tip', { visibility: 'hidden' }, SNAP + 0.25)
-    .fromTo(
-      '.hero h1',
-      { clipPath: 'inset(0% 50%)' },
-      { clipPath: 'inset(0% 0%)', duration: 0.55, ease: 'power4.out', clearProps: 'clipPath' },
-      SNAP,
-    );
+  const timeline = gsap.timeline({ onComplete: stopListening });
+  hands.forEach((hand, i) => timeline.from(hand, { ...poses[i], ...part, clearProps: 'transform' }, PART));
+  timeline
+    .fromTo('.thread, .hero h1', { clipPath }, { clipPath: 'inset(0% 0%)', ...part, clearProps: 'clipPath' }, PART)
+    .from('.hero .stamp', { scale: 1.15, opacity: 0, duration: 0.18, ease: 'power4.out', clearProps: 'all' }, PART + 0.3);
 
   // qualquer gesto conclui a entrada
   const gestures = ['wheel', 'touchstart', 'pointerdown', 'keydown'] as const;

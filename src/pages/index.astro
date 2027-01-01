@@ -4,12 +4,14 @@ import '@fontsource-variable/archivo/wdth.css';
 import gothicFont from '@fontsource-variable/grenze-gotisch/files/grenze-gotisch-latin-wght-normal.woff2?url';
 import sansFont from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
 import '../styles/global.css';
+import Topbar from '../components/Topbar.astro';
 import Hero from '../components/Hero.astro';
 import Web from '../components/Web.astro';
 import Projects from '../components/Projects.astro';
 import Stack from '../components/Stack.astro';
 import Education from '../components/Education.astro';
 import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
 ---
 
 <!doctype html>
@@ -17,10 +19,10 @@ import Contact from '../components/Contact.astro';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Marcos Vinicius (MarcosVxn) · Desenvolvedor Full Stack Java & Spring Boot</title>
+    <title>Marcos Vinicius (MarcosVxn) · Back-end & AI Engineering</title>
     <meta
       name="description"
-      content="Foco em back-end. Estudante de ADS no SENAI, em São Carlos/SP. Procurando estágio presencial, híbrido ou remoto."
+      content="Back-end & AI Engineering com Java, Spring Boot & Sistemas. ADS no SENAI, em São Carlos/SP. Buscando estágio presencial, híbrido ou remoto."
     />
     <meta name="theme-color" content="#080708" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -35,6 +37,7 @@ import Contact from '../components/Contact.astro';
     </script>
   </head>
   <body>
+    <Topbar />
     <main>
       <Hero />
       <Web />
@@ -44,6 +47,7 @@ import Contact from '../components/Contact.astro';
       <Web flip />
       <Contact />
     </main>
+    <Footer />
     <script>
       import '../scripts/motion';
     </script>

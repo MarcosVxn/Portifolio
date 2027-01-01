@@ -1,0 +1,78 @@
+---
+const links = [
+  ['Projetos', '#projetos'],
+  ['Stack', '#stack'],
+  ['Contato', '#contato'],
+];
+---
+
+<header id="topo">
+  <p class="caps">Portfólio // N° 01</p>
+  <nav aria-label="Principal">
+    <ul>
+      {
+        links.map(([label, href]) => (
+          <li>
+            <a href={href}>{label}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+  <p class="caps status">Estágio</p>
+</header>
+
+<style>
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 clamp(0.75rem, 2.5vw, 2rem);
+    min-height: var(--topbar);
+    padding-inline: var(--page);
+    border-bottom: 1px solid var(--border-gutter);
+    color: var(--text-ash);
+  }
+
+  nav {
+    margin-left: auto;
+  }
+
+  ul {
+    display: flex;
+    gap: clamp(0.75rem, 2.5vw, 2rem);
+  }
+
+  a {
+    display: block;
+    padding-block: 0.8rem;
+    color: var(--text-bone);
+    font-size: var(--text-caption);
+    font-stretch: 80%;
+    text-decoration: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    a:hover {
+      text-decoration: underline 2px var(--accent-crimson-ink);
+    }
+  }
+
+  .status::before {
+    content: '';
+    display: inline-block;
+    width: 0.5em;
+    height: 0.5em;
+    margin-right: 0.45em;
+    border-radius: 50%;
+    background: var(--accent-crimson-ink);
+    vertical-align: 0.1em;
+  }
+
+  @media (max-width: 47.99rem) {
+    .caps {
+      font-stretch: 62%;
+      letter-spacing: 0;
+    }
+  }
+</style>

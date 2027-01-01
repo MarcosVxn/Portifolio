@@ -18,6 +18,7 @@
 
   --gothic: 'Grenze Gotisch Variable', serif;
   --sans: 'Archivo Variable', sans-serif;
+  --mono: ui-monospace, 'Cascadia Mono', Consolas, monospace;
 
   /* o teto em vw impede que o título corte com texto a 200% no celular */
   --text-display: clamp(min(3.5rem, 17vw), 8.5vw, 7rem);
@@ -28,6 +29,7 @@
 
   --gutter: clamp(12px, 1.6vw, 24px);
   --page: clamp(1rem, 4vw, 4rem);
+  --topbar: 3.25rem;
   --ease: cubic-bezier(0.23, 1, 0.32, 1);
 
   /* retícula de 4px */

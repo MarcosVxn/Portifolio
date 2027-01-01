@@ -1,0 +1,54 @@
+---
+const links = [
+  ['Projetos', '#projetos'],
+  ['Stack', '#stack'],
+  ['Topo', '#topo'],
+];
+---
+
+<footer>
+  <p><span translate="no">MarcosVxn</span> · Back-end & AI Engineering · São&nbsp;Carlos/SP</p>
+  <nav aria-label="Rodapé">
+    <ul>
+      {
+        links.map(([label, href]) => (
+          <li>
+            <a href={href}>{label}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</footer>
+
+<style>
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.25rem 2rem;
+    padding: 1.25rem var(--page);
+    border-top: 1px solid var(--border-gutter);
+    color: var(--text-ash);
+    font-size: var(--text-caption);
+  }
+
+  ul {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  a {
+    display: block;
+    padding-block: 0.7rem;
+    color: var(--text-bone);
+    text-decoration: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    a:hover {
+      text-decoration: underline 2px var(--accent-crimson-ink);
+    }
+  }
+</style>
