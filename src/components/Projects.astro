@@ -1,0 +1,306 @@
+---
+interface Project {
+  id: string;
+  name: string;
+  meta: string;
+  tech: string;
+  text: string;
+  links?: { label: string; href: string }[];
+  stamp?: string;
+}
+
+const projects: Project[] = [
+  {
+    id: 'indutime',
+    name: 'InduTime',
+    meta: 'ago-nov 2026 · equipe, tech lead',
+    tech: 'Java 17, Spring Boot, PostgreSQL',
+    text: 'Monitoramento de tornos CNC com telemetria. Planejei e distribuí o trabalho e implementei a parte principal do back-end: APIs REST de máquinas e operações, telemetria por CSV e JSON, idempotência, controle de concorrência, OpenAPI e testes.',
+    links: [{ label: 'Ver código', href: 'https://github.com/InduTime/Back-End-InduTime' }],
+  },
+  {
+    id: 'rollsmetal',
+    name: 'RollsMetal',
+    meta: 'nov 2026 · equipe, back-end e apoio na liderança técnica',
+    tech: 'Java 25, Spring Boot 4, JPA, PostgreSQL, Docker',
+    text: 'Monitoramento de esteiras industriais com sensores IO-Link. Atuei no back-end: API REST para esteiras, sensores e histórico de leituras enviadas pelo Node-RED. Também ajudei na liderança técnica, apoiando o front-end em React e a integração no AUI.',
+    links: [
+      { label: 'Back-end', href: 'https://github.com/RollsMetal/Backend' },
+      { label: 'Front-end', href: 'https://github.com/RollsMetal/Front-end' },
+    ],
+  },
+  {
+    id: 'vitrinni',
+    name: 'Vitrinni',
+    meta: 'ago-nov 2026 · dupla, back-end',
+    tech: 'Java 25, Spring Boot 3.5, JPA, PostgreSQL, JUnit 5, Mockito, Docker',
+    text: 'Gestão de pedidos de e-commerce: 18 endpoints REST, ciclo de vida do pedido, estoque e pagamento polimórfico (Pix, boleto, cartão). 68 testes entre back e front, CI no GitHub Actions.',
+    links: [
+      { label: 'Ver código', href: 'https://github.com/MarcosVxn/ecommerce-pedidos-vitrinni' },
+      { label: 'Abrir demo', href: 'https://ecommerce-pedidos-vitrinni-frontend.vercel.app' },
+    ],
+  },
+  {
+    id: 'jester',
+    name: 'Jester Vision',
+    meta: 'em desenvolvimento',
+    tech: 'Python, OpenCV',
+    text: 'Visão computacional para avisar quando a fruteira do mercado está esvaziando, projetada para processar na própria loja. Captura e recorte das câmeras já existem; classificação e painel vêm depois.',
+    stamp: 'em obras',
+  },
+  {
+    id: 'sense',
+    name: 'Sense',
+    meta: 'abr 2026 · equipe, front-end e liderança técnica',
+    tech: 'JavaScript, Chart.js, Node-RED',
+    text: 'Dashboard de temperatura e umidade. Atuei no front-end, com os gauges e a atualização dos gráficos, e na liderança técnica, orientando o grupo.',
+    links: [{ label: 'Ver código', href: 'https://github.com/SenseIntegrador/Front-End' }],
+  },
+  {
+    id: 'falefacil',
+    name: 'FaleFácil',
+    meta: 'fev-jun 2026 · equipe, front-end',
+    tech: 'HTML, CSS, JavaScript, Axios',
+    text: 'Registro de reclamações internas. Fiz o formulário, o histórico do colaborador, o redirecionamento por perfil e a busca do painel.',
+    links: [{ label: 'Ver código', href: 'https://github.com/FaleFacilParex/Front-End_FaleFacil' }],
+  },
+];
+---
+
+<section id="projetos" aria-labelledby="projetos-titulo">
+  <h2 id="projetos-titulo">Projetos</h2>
+  <ul>
+    {
+      projects.map(({ id, name, meta, tech, text, links, stamp }) => (
+        <li class={`panel panel--${id}`}>
+          {/* um link só: o painel inteiro é clicável e reage ao mouse */}
+          <article class:list={[{ 'is-link': links?.length === 1 }]}>
+            <p class="caps meta">{meta}</p>
+            <h3 translate="no">{name}</h3>
+            <p>{text}</p>
+            <p class="caps tech">{tech}</p>
+            {stamp && <p class="caps stamp">{stamp}</p>}
+            {links && (
+              <p class="links">
+                {links.map(({ label, href }) => (
+                  <a class="button" href={href} aria-label={`${label}: ${name}`}>
+                    {label}
+                  </a>
+                ))}
+              </p>
+            )}
+          </article>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  section {
+    padding: clamp(1.5rem, 3vw, 3rem) var(--page) clamp(5rem, 10vw, 9rem);
+  }
+
+  h2 {
+    margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  ul {
+    display: grid;
+    gap: var(--gutter);
+  }
+
+  .panel {
+    display: grid;
+    min-width: 0;
+  }
+
+  article {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.9rem;
+    min-width: 0;
+    padding: clamp(1.25rem, 2.2vw, 2.25rem);
+    border: 3px solid var(--bone);
+    background: var(--ink);
+  }
+
+  h3 {
+    overflow-wrap: anywhere;
+  }
+
+  .meta {
+    color: var(--plum-text);
+  }
+
+  .tech {
+    margin-top: auto;
+    padding-top: 0.5rem;
+    color: var(--ash);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  /* InduTime: folha de osso com sombra sólida, o maior painel */
+  .panel--indutime {
+    --drop: clamp(8px, 1vw, 12px);
+    padding: 0 var(--drop) var(--drop) 0;
+  }
+
+  .panel--indutime article {
+    --fg: var(--ink);
+    --bg: var(--bone);
+    gap: 1.15rem;
+    padding-block: max(2rem, 2.2vw);
+    border: 0;
+    background: var(--bone);
+    color: var(--ink);
+    box-shadow: var(--drop) var(--drop) 0 var(--blood);
+  }
+
+  .panel--indutime article > p:not(.caps, .links) {
+    font-size: var(--text-lead);
+    line-height: 1.5;
+  }
+
+  .panel--indutime h3 {
+    font-size: var(--text-display);
+    line-height: 0.9;
+  }
+
+  .panel--indutime .meta {
+    color: var(--blood);
+  }
+
+  .panel--indutime .tech {
+    color: var(--ink);
+  }
+
+  /* retícula em corte seco no canto, sempre acima da primeira linha de texto */
+  .panel--indutime article::before,
+  .panel--jester article::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto auto;
+    width: clamp(5rem, 24vw, 22rem);
+    height: clamp(5rem, 12vw, 11rem);
+    background: var(--dots);
+    clip-path: polygon(100% 0, 100% 100%, 0 0);
+  }
+
+  .panel--indutime article::before {
+    color: var(--ink);
+  }
+
+  .panel--vitrinni article,
+  .panel--jester article {
+    background: var(--ink-plum);
+  }
+
+  .panel--jester article {
+    border-style: dashed;
+  }
+
+  .panel--jester article::before {
+    width: 11rem;
+    height: 7rem;
+    color: var(--plum-text);
+  }
+
+  .stamp {
+    position: absolute;
+    top: 1.25rem;
+    right: 1rem;
+    padding: 0.35em 0.7em;
+    border: 3px solid var(--bone);
+    background: var(--blood);
+    font-size: var(--text-lead);
+    font-weight: 750;
+    rotate: 5deg;
+  }
+
+  .is-link .button::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .is-link {
+    transition: transform 140ms var(--ease);
+  }
+
+  .is-link:active {
+    transform: scale(0.98);
+    transition-duration: 100ms;
+  }
+
+  /* o painel já responde ao toque; sem isto o botão encolheria duas vezes */
+  .is-link .button:active {
+    transform: none;
+  }
+
+  /* o hover é da célula, que não se move; no próprio painel ele tremeria na borda */
+  @media (hover: hover) and (pointer: fine) {
+    .panel:hover .is-link:not(:active) {
+      transform: translate(-4px, -4px);
+      box-shadow: 4px 4px 0 var(--blood);
+    }
+
+    .panel--indutime:hover .is-link:not(:active) {
+      transform: rotate(-0.6deg);
+      box-shadow: var(--drop) var(--drop) 0 var(--blood);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .panel .is-link:is(:active, :not(:active)) {
+      transform: none;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    ul {
+      grid-template-columns: repeat(12, 1fr);
+    }
+
+    .panel {
+      grid-column: span 6;
+    }
+
+    .panel--indutime,
+    .panel--jester {
+      grid-column: 1 / -1;
+    }
+
+  }
+
+  /* página de HQ: três tiras, com a sarjeta vertical em um ponto diferente de cada uma */
+  @media (min-width: 68rem) {
+    .panel--indutime {
+      grid-column: span 8;
+    }
+
+    .panel--rollsmetal {
+      grid-column: span 4;
+    }
+
+    .panel--vitrinni {
+      grid-column: span 7;
+    }
+
+    .panel--jester,
+    .panel--sense {
+      grid-column: span 5;
+    }
+
+    .panel--falefacil {
+      grid-column: span 7;
+    }
+  }
+</style>

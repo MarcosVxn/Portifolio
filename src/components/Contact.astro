@@ -1,0 +1,124 @@
+---
+const EMAIL = 'marcosjoaomj76@gmail.com';
+
+// hachura do abdômen: riscos curvos do meio até a borda da elipse, mais curtos do lado iluminado
+const hatch = Array.from({ length: 13 }, (_, i) => {
+  const y = 30 + i * 3.6;
+  const half = 20 * Math.sqrt(1 - ((y - 52) / 26) ** 2);
+  const from = i % 2 ? 4 : 9;
+  return `M${60 + from} ${y}Q${(60 + half * 0.8).toFixed(1)} ${y + 2.4} ${(60 + half).toFixed(1)} ${y - 1}`;
+}).join('');
+---
+
+<section aria-labelledby="contato-titulo">
+  <div class="drop" aria-hidden="true">
+    <svg viewBox="0 0 120 150">
+      <g id="legs">
+        <path class="femur" d="M69 84Q86 70 95 48M71 88Q92 78 106 82M70 93Q88 92 99 104M67 98Q80 104 84 118"></path>
+        <path class="tibia" d="M95 48Q98 28 90 8M106 82Q114 94 113 110M99 104Q106 118 99 134M84 118Q86 134 76 147"></path>
+      </g>
+      <use href="#legs" transform="matrix(-1 0 0 1 120 0)"></use>
+      <ellipse cx="60" cy="52" rx="20" ry="26"></ellipse>
+      <path d="M50 88Q50 78 60 77Q70 78 70 88Q70 101 60 104Q50 101 50 88Z"></path>
+      <path class="hatch" d={hatch}></path>
+      <path class="hatch" d="M60 34V66M54 40L66 40M55 48L65 48M63 84L69 82M63 89L70 88M62 94L69 94M57 104V109M63 104V109"></path>
+    </svg>
+  </div>
+
+  <h2 id="contato-titulo">Contato</h2>
+  <a class="email" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+  <ul>
+    <li><a class="button" href="https://github.com/MarcosVxn">GitHub</a></li>
+    <li><a class="button" href="https://www.linkedin.com/in/marcosvxn">LinkedIn</a></li>
+  </ul>
+</section>
+
+<style>
+  section {
+    position: relative;
+    display: grid;
+    justify-items: start;
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+    padding: clamp(5rem, 9vw, 8rem) var(--page) clamp(5rem, 11vw, 10rem);
+    overflow: clip;
+  }
+
+  .email {
+    font-size: var(--text-lead);
+    font-weight: 650;
+    font-stretch: 88%;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  /* o fio e a aranha descem juntos do topo da seção */
+  .drop {
+    position: absolute;
+    top: 0;
+    right: max(var(--page), 9vw);
+    width: clamp(76px, 10vw, 150px);
+    height: clamp(8.5rem, 30vw, 27rem);
+    display: grid;
+    align-items: end;
+    pointer-events: none;
+  }
+
+  .drop::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: calc(clamp(76px, 10vw, 150px) * 1.02);
+    left: calc(50% - 0.75px);
+    width: 1.5px;
+    background: var(--bone);
+  }
+
+  svg {
+    width: 100%;
+    fill: var(--ink);
+    stroke: var(--bone);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .femur {
+    fill: none;
+    stroke-width: 3.4;
+  }
+
+  .tibia {
+    fill: none;
+    stroke-width: 1.7;
+  }
+
+  .hatch {
+    fill: none;
+    stroke-width: 1.1;
+  }
+
+  @media (min-width: 48rem) {
+    .email {
+      font-size: var(--text-title);
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .email {
+      transition:
+        background-color 140ms var(--ease),
+        color 140ms var(--ease);
+    }
+
+    .email:hover {
+      background: var(--bone);
+      color: var(--ink);
+    }
+  }
+</style>

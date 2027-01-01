@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.astro/
+
+# referências visuais: não são assets do site
+refs/
+referencias/
+referencias.zip
+
+# só na máquina: instruções internas e ferramentas de IA
+PROMPT_OPUS.md
+PRODUCT.md
+.claude/
+skills-lock.json

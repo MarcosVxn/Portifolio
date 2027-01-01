@@ -1,0 +1,164 @@
+:root {
+  --ink: #070607;
+  --ink-plum: #130710;
+  --plum: #2a1326;
+  --blood: #8e0303;
+  --bone: #e8e2d4;
+  --ash: #a8a199;
+  --blood-text: #d8555a;
+  --plum-text: #a98bb8;
+
+  /* frente e fundo do contexto: .paper inverte */
+  --fg: var(--bone);
+  --bg: var(--ink);
+
+  --gothic: 'Grenze Gotisch Variable', serif;
+  --sans: 'Archivo Variable', sans-serif;
+
+  /* o teto em vw impede que o título corte com texto a 200% no celular */
+  --text-display: clamp(min(3.5rem, 17vw), 8.5vw, 7rem);
+  --text-title: clamp(2rem, 3.4vw, 3.25rem);
+  --text-lead: clamp(1.1875rem, 1.7vw, 1.5rem);
+  --text-body: 1.0625rem;
+  --text-caption: 0.9375rem;
+
+  --gutter: clamp(12px, 1.6vw, 24px);
+  --page: clamp(1rem, 4vw, 4rem);
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+
+  /* retícula de 4px */
+  --dots: radial-gradient(circle, currentColor 0.9px, transparent 1.1px) 0 0 / 4px 4px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  background: var(--ink);
+  color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
+  scrollbar-color: var(--bone) var(--ink);
+}
+
+body {
+  overflow-x: clip;
+  background: url('../assets/grain.png') var(--ink);
+  color: var(--bone);
+  font: 400 var(--text-body) / 1.55 var(--sans);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--gothic);
+  line-height: 1;
+  text-wrap: balance;
+}
+
+h3 {
+  font-size: var(--text-title);
+  font-weight: 600;
+}
+
+h2 {
+  font-size: var(--text-display);
+  font-weight: 700;
+}
+
+p,
+dd {
+  max-width: 68ch;
+  text-wrap: pretty;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+img,
+svg {
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.25em;
+  text-decoration-thickness: 2px;
+  touch-action: manipulation;
+}
+
+::selection {
+  background: var(--blood);
+  color: var(--bone);
+}
+
+:focus-visible {
+  outline: 3px solid var(--fg);
+  outline-offset: 3px;
+}
+
+.caps {
+  font-size: var(--text-caption);
+  font-weight: 600;
+  font-stretch: 70%;
+  line-height: 1.35;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.7em 1.15em;
+  border: 3px solid var(--fg);
+  font-weight: 650;
+  line-height: 1.2;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 140ms var(--ease),
+    background-color 140ms var(--ease),
+    color 140ms var(--ease);
+}
+
+.button--solid {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.button:active {
+  transform: scale(0.98);
+  transition-duration: 100ms;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button:hover {
+    background: var(--fg);
+    color: var(--bg);
+  }
+
+  .button--solid:hover {
+    background: var(--bg);
+    color: var(--fg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button:active {
+    transform: none;
+  }
+}
+
+/* painel ainda não revelado também sai na impressão */
+@media print {
+  .panel {
+    clip-path: none !important;
+  }
+}

@@ -1,0 +1,236 @@
+---
+import left from '../assets/hero/hand-left.avif?url';
+import leftSmall from '../assets/hero/hand-left-small.avif?url';
+import leftWebp from '../assets/hero/hand-left.webp?url';
+import right from '../assets/hero/hand-right.avif?url';
+import rightSmall from '../assets/hero/hand-right-small.avif?url';
+import rightWebp from '../assets/hero/hand-right.webp?url';
+
+const hands = [
+  { side: 'left', avif: left, small: leftSmall, webp: leftWebp, height: 770 },
+  { side: 'right', avif: right, small: rightSmall, webp: rightWebp, height: 794 },
+];
+---
+
+<header class="hero">
+  {
+    hands.map(({ side, avif, small, webp, height }) => (
+      <div class={`hand-wrap hand-wrap--${side}`}>
+        <div class={`hand hand--${side}`}>
+          <picture>
+            <source type="image/avif" srcset={`${small} 1000w, ${avif} 2000w`} sizes="(max-width: 47.99rem) 85vw, 55vw" />
+            <img src={webp} width="2000" height={height} alt="" fetchpriority="high" draggable="false" />
+          </picture>
+          <svg class="tip" aria-hidden="true">
+            <path />
+          </svg>
+        </div>
+      </div>
+    ))
+  }
+  <svg class="thread" aria-hidden="true">
+    <path d="M0 0 1 1" vector-effect="non-scaling-stroke"></path>
+  </svg>
+
+  <div class="copy">
+    <h1 translate="no">MarcosVxn</h1>
+    <div class="intro">
+      <p class="role">Marcos Vinicius · Desenvolvedor Full Stack Java & Spring Boot</p>
+      <p>
+        Foco em back-end. Estudante de ADS no SENAI, em São&nbsp;Carlos/SP. Procurando estágio presencial, híbrido ou remoto.
+      </p>
+      <ul>
+        <li><a class="button button--solid" href="#projetos">Ver projetos</a></li>
+        <li><a class="button" href="https://github.com/MarcosVxn">GitHub</a></li>
+        <li><a class="button" href="https://www.linkedin.com/in/marcosvxn">LinkedIn</a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<style>
+  /* O CSS descreve o estado FINAL. html.anim descreve o quadro inicial, e o GSAP anima de um para o outro. */
+  .hero {
+    /* largura da camada, altura da linha dos dedos e posição da ponta dentro de cada imagem */
+    --layer: 55vw;
+    --line: 45svh;
+    --left-tip-x: 0.9915;
+    --left-tip-y: calc(0.385 * 0.661 * var(--layer));
+    --right-tip-y: calc(0.397 * 0.422 * var(--layer));
+    --name: 9.1vw;
+
+    position: relative;
+    min-height: 100dvh;
+    overflow: clip;
+  }
+
+  .hand-wrap {
+    position: absolute;
+    width: var(--layer);
+    pointer-events: none;
+  }
+
+  .hand-wrap--left {
+    left: calc(28vw - var(--left-tip-x) * var(--layer));
+    top: calc(var(--line) - var(--left-tip-y));
+  }
+
+  .hand-wrap--right {
+    left: 72vw;
+    top: calc(var(--line) - 9vh - var(--right-tip-y));
+  }
+
+  .hand {
+    position: relative;
+  }
+
+  .hand img {
+    width: 100%;
+    height: auto;
+  }
+
+  .hand--left {
+    transform-origin: 99.15% 66.1%;
+  }
+
+  .hand--right {
+    transform-origin: 0 42.2%;
+  }
+
+  :global(html.anim) .hand--left {
+    transform: translate3d(21vw, 0, 0);
+  }
+
+  :global(html.anim) .hand--right {
+    transform: translate3d(-21vw, 9vh, 0) rotate(-6deg);
+  }
+
+  :global(html.anim) h1 {
+    clip-path: inset(0 50%);
+  }
+
+  /* fio: visível só durante a entrada */
+  .thread,
+  .tip {
+    position: absolute;
+    overflow: visible;
+    visibility: hidden;
+    fill: none;
+    stroke: var(--blood);
+    stroke-width: 1.5px;
+  }
+
+  .thread {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  /* caixa de 1px na ponta do dedo: ancora o fio e mede a posição da ponta */
+  .tip {
+    width: 1px;
+    height: 1px;
+  }
+
+  .hand--left .tip {
+    left: 99.15%;
+    top: 66.1%;
+  }
+
+  .hand--right .tip {
+    left: 0;
+    top: 42.2%;
+  }
+
+  .copy {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    padding: calc(var(--line) - 3vh - var(--name) * 0.55) var(--page) 2rem;
+    text-align: center;
+  }
+
+  h1 {
+    padding: 0 0.06em;
+    font-size: var(--name);
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .intro {
+    display: grid;
+    justify-items: center;
+    gap: 0.9rem;
+    /* abaixo das mãos, que no quadro inicial ocupam a faixa do nome */
+    margin-top: calc(3vh + 7.4vw - var(--name) * 0.55);
+  }
+
+  .role {
+    max-width: none;
+    font-size: var(--text-lead);
+    font-weight: 650;
+    line-height: 1.25;
+  }
+
+  .intro p:not(.role) {
+    max-width: 52ch;
+    color: var(--ash);
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 0.6rem;
+  }
+
+  @media (max-width: 47.99rem) {
+    .hero {
+      --layer: 85vw;
+      --edge: 4vh;
+      --name: 19.5vw;
+
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-items: center;
+    }
+
+    .hand-wrap--left {
+      left: calc(45vw - var(--left-tip-x) * var(--layer));
+      top: auto;
+      bottom: var(--edge);
+    }
+
+    .hand-wrap--right {
+      left: 55vw;
+      top: var(--edge);
+    }
+
+    :global(html.anim) .hand--left {
+      transform: translate3d(4vw, -9vh, 0);
+    }
+
+    :global(html.anim) .hand--right {
+      transform: translate3d(-4vw, 9vh, 0) rotate(-6deg);
+    }
+
+    .copy {
+      padding-block: calc(0.37 * var(--layer) + var(--edge)) calc(0.34 * var(--layer) + var(--edge));
+    }
+
+    .intro {
+      margin-top: 0.5rem;
+    }
+
+    ul {
+      gap: 0.5rem;
+    }
+
+    .button {
+      padding-inline: 0.8em;
+    }
+  }
+</style>

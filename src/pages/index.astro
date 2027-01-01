@@ -1,0 +1,51 @@
+---
+import '@fontsource-variable/grenze-gotisch';
+import '@fontsource-variable/archivo/wdth.css';
+import gothicFont from '@fontsource-variable/grenze-gotisch/files/grenze-gotisch-latin-wght-normal.woff2?url';
+import sansFont from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
+import '../styles/global.css';
+import Hero from '../components/Hero.astro';
+import Web from '../components/Web.astro';
+import Projects from '../components/Projects.astro';
+import Stack from '../components/Stack.astro';
+import Education from '../components/Education.astro';
+import Contact from '../components/Contact.astro';
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Marcos Vinicius (MarcosVxn) · Desenvolvedor Full Stack Java & Spring Boot</title>
+    <meta
+      name="description"
+      content="Foco em back-end. Estudante de ADS no SENAI, em São Carlos/SP. Procurando estágio presencial, híbrido ou remoto."
+    />
+    <meta name="theme-color" content="#070607" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={gothicFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={sansFont} as="font" type="font/woff2" crossorigin />
+    <script is:inline>
+      // .anim guarda o quadro inicial do hero. Se o GSAP não assumir em 1,5s, sai e o estado final aparece.
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('anim');
+        setTimeout(() => document.documentElement.classList.remove('anim'), 1500);
+      }
+    </script>
+  </head>
+  <body>
+    <main>
+      <Hero />
+      <Web />
+      <Projects />
+      <Stack />
+      <Education />
+      <Web flip />
+      <Contact />
+    </main>
+    <script>
+      import '../scripts/motion';
+    </script>
+  </body>
+</html>
