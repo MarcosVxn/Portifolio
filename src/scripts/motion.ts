@@ -44,19 +44,6 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', (context) => {
   };
   addEventListener('focusin', onFocus);
 
-  all<SVGElement>('.web').forEach((web) => {
-    gsap.fromTo(
-      web.querySelectorAll('.strand'),
-      { strokeDasharray: '1 1', strokeDashoffset: 1 },
-      {
-        strokeDashoffset: 0,
-        ease: 'none',
-        stagger: 0.06,
-        scrollTrigger: { trigger: web, start: 'top bottom', end: 'bottom 55%', scrub: true },
-      },
-    );
-  });
-
   all<HTMLElement>('.stamped').forEach((title) => {
     gsap.from(title, {
       scale: 1.15,
@@ -67,11 +54,27 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', (context) => {
     });
   });
 
-  gsap.from('.drop', {
-    yPercent: -100,
-    ease: 'none',
-    scrollTrigger: { trigger: '.drop', start: 'top bottom', end: 'max', scrub: true },
+  // a aranha desce tensa na ponta do fio, para firme e balança um pouco pelo topo
+  const swing = gsap.to('.drop', {
+    keyframes: { rotation: [0, 2, -1.3, 0.8, -0.4, 0], easeEach: 'sine.inOut' },
+    duration: 2.6,
+    paused: true,
   });
+  const thread = () => document.querySelector<HTMLElement>('.drop i')!.offsetHeight;
+  gsap
+    .timeline({
+      defaults: { ease: 'none' },
+      onComplete: () => swing.restart(),
+      scrollTrigger: {
+        trigger: '#contato',
+        start: 'top 85%',
+        end: 'clamp(bottom bottom)',
+        scrub: 0.6,
+        invalidateOnRefresh: true,
+      },
+    })
+    .from('.drop i', { scaleY: 0 }, 0)
+    .from('.spider', { y: () => -thread() }, 0);
 
   document.fonts.ready.then(() => ScrollTrigger.refresh());
 

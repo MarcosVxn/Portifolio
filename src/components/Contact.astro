@@ -1,46 +1,51 @@
 ---
-const EMAIL = 'marcosjoaomj76@gmail.com';
+import Spider from '../assets/spider.svg';
+import { tear } from './tear';
 
-// hachura do abdômen: riscos curvos do meio até a borda da elipse, mais curtos do lado iluminado
-const hatch = Array.from({ length: 13 }, (_, i) => {
-  const y = 30 + i * 3.6;
-  const half = 20 * Math.sqrt(1 - ((y - 52) / 26) ** 2);
-  const from = i % 2 ? 4 : 9;
-  return `M${60 + from} ${y}Q${(60 + half * 0.8).toFixed(1)} ${y + 2.4} ${(60 + half).toFixed(1)} ${y - 1}`;
-}).join('');
+const EMAIL = 'marcosjoaomj76@gmail.com';
 ---
 
-<section id="contato" aria-labelledby="contato-titulo">
-  <div class="drop" aria-hidden="true">
-    <svg viewBox="0 0 120 150">
-      <g id="legs">
-        <path class="femur" d="M69 84Q86 70 95 48M71 88Q92 78 106 82M70 93Q88 92 99 104M67 98Q80 104 84 118"></path>
-        <path class="tibia" d="M95 48Q98 28 90 8M106 82Q114 94 113 110M99 104Q106 118 99 134M84 118Q86 134 76 147"></path>
-      </g>
-      <use href="#legs" transform="matrix(-1 0 0 1 120 0)"></use>
-      <ellipse cx="60" cy="52" rx="20" ry="26"></ellipse>
-      <path d="M50 88Q50 78 60 77Q70 78 70 88Q70 101 60 104Q50 101 50 88Z"></path>
-      <path class="hatch" d={hatch}></path>
-      <path class="hatch" d="M60 34V66M54 40L66 40M55 48L65 48M63 84L69 82M63 89L70 88M62 94L69 94M57 104V109M63 104V109"></path>
-    </svg>
-  </div>
+<section id="contato" aria-labelledby="contato-titulo" style={{ '--shape': tear(41, 'flat') }}>
+  <div class="sheet">
+    {/* para usar uma gravura em PNG ou WebP, troque <Spider /> por <img>: o fio prende no meio do topo da imagem */}
+    <div class="drop" aria-hidden="true">
+      <i></i>
+      <div class="spider"><Spider /></div>
+    </div>
 
-  <h2 id="contato-titulo">Contato</h2>
-  <a class="email" href={`mailto:${EMAIL}`}>{EMAIL}</a>
-  <ul>
-    <li><a class="button" href="https://github.com/MarcosVxn">GitHub</a></li>
-    <li><a class="button" href="https://www.linkedin.com/in/marcosvxn">LinkedIn</a></li>
-  </ul>
+    <h2 id="contato-titulo">Contato</h2>
+    <a class="email" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+    <ul>
+      <li><a class="button" href="https://github.com/MarcosVxn">GitHub</a></li>
+      <li><a class="button" href="https://www.linkedin.com/in/marcosvxn">LinkedIn</a></li>
+    </ul>
+  </div>
 </section>
 
 <style>
   section {
+    --tear: clamp(6px, 1vw, 14px);
+    position: relative;
+  }
+
+  /* a sarjeta aparece por baixo do rasgo */
+  section::before {
+    content: '';
+    position: absolute;
+    inset: calc(var(--tear) * -0.7) 0 0;
+    background: var(--border-gutter);
+    clip-path: var(--shape);
+    transform: scaleX(-1);
+  }
+
+  .sheet {
     position: relative;
     display: grid;
     justify-items: start;
     gap: clamp(1.5rem, 3vw, 2.5rem);
-    padding: clamp(5rem, 9vw, 8rem) var(--page) clamp(5rem, 11vw, 10rem);
-    overflow: clip;
+    padding: clamp(8.5rem, 11vw, 10rem) var(--page) clamp(4rem, 9vw, 8rem);
+    background: var(--grain) var(--surface-soot);
+    clip-path: var(--shape);
   }
 
   .email {
@@ -57,50 +62,33 @@ const hatch = Array.from({ length: 13 }, (_, i) => {
     gap: 0.75rem;
   }
 
-  /* o fio e a aranha descem juntos do topo da seção */
+  /* fio e aranha: o fio cresce de cima, a aranha desce na ponta dele e o conjunto balança pelo topo */
   .drop {
+    --spider: clamp(6.25rem, 14vw, 12.5rem);
+    --thread: clamp(3.75rem, 12vw, 11rem);
     position: absolute;
     top: 0;
-    right: max(var(--page), 9vw);
-    width: clamp(76px, 10vw, 150px);
-    height: clamp(8.5rem, 30vw, 27rem);
-    display: grid;
-    align-items: end;
+    right: max(var(--page), 8vw);
+    width: var(--spider);
+    padding-top: var(--thread);
+    transform-origin: 50% 0;
     pointer-events: none;
   }
 
-  .drop::before {
-    content: '';
+  .drop i {
     position: absolute;
     top: 0;
-    bottom: calc(clamp(76px, 10vw, 150px) * 1.02);
-    left: calc(50% - 0.75px);
-    width: 1.5px;
+    left: calc(50% - 0.5px);
+    width: 1px;
+    height: var(--thread);
     background: var(--text-bone);
+    transform-origin: 50% 0;
   }
 
-  svg {
+  .spider > :global(*) {
+    display: block;
     width: 100%;
-    fill: var(--bg-ink);
-    stroke: var(--text-bone);
-    stroke-width: 1.8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
-  .femur {
-    fill: none;
-    stroke-width: 3.4;
-  }
-
-  .tibia {
-    fill: none;
-    stroke-width: 1.7;
-  }
-
-  .hatch {
-    fill: none;
-    stroke-width: 1.1;
+    height: auto;
   }
 
   @media (min-width: 48rem) {

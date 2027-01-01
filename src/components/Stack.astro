@@ -1,5 +1,6 @@
 ---
 import { icons } from './icons';
+import { tear } from './tear';
 
 // [ícone, legenda]. Em repouso só o ícone aparece; a legenda sai no hover, no foco e no toque.
 const groups: { title: string; items: [keyof typeof icons, string][] }[] = [
@@ -35,20 +36,9 @@ const groups: { title: string; items: [keyof typeof icons, string][] }[] = [
 const studying = [
   'Python', 'FastAPI', 'Agentes de IA', 'RAG', 'LangChain', 'LangGraph', 'AWS (preparando CLF\u2011C02 e AIF\u2011C01)',
 ];
-
-// rasgo de papel: contorno irregular fixo, calculado no build
-let seed = 23;
-const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-const TEETH = 44;
-const edge = (y: (depth: string) => string) =>
-  Array.from({ length: TEETH + 1 }, (_, i) => `${((i / TEETH) * 100).toFixed(1)}% ${y(rand().toFixed(2))}`);
-const tear = `polygon(${[
-  ...edge((d) => `calc(var(--tear) * ${d})`),
-  ...edge((d) => `calc(100% - var(--tear) * ${d})`).reverse(),
-].join(',')})`;
 ---
 
-<section id="stack" aria-labelledby="stack-titulo" style={{ '--shape': tear }}>
+<section id="stack" aria-labelledby="stack-titulo" style={{ '--shape': tear(23) }}>
   <div class="sheet">
     <h2 id="stack-titulo">Stack</h2>
 
