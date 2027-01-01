@@ -123,8 +123,8 @@ const projects: Project[] = [
     gap: 0.9rem;
     min-width: 0;
     padding: clamp(1.25rem, 2.2vw, 2.25rem);
-    border: 3px solid var(--text-bone);
-    background: var(--bg-ink);
+    border: 3px solid var(--border-gutter);
+    background: var(--surface-soot);
   }
 
   h3 {
@@ -198,19 +198,15 @@ const projects: Project[] = [
     color: var(--bg-ink);
   }
 
-  .panel--vitrinni article,
   .panel--jester article {
-    background: var(--surface-soot);
-  }
-
-  .panel--jester article {
+    border-color: var(--text-ash);
     border-style: dashed;
   }
 
   .panel--jester article::before {
     width: 11rem;
     height: 7rem;
-    color: var(--accent-plum-ink);
+    color: var(--text-ash);
   }
 
   .stamp {
@@ -277,7 +273,6 @@ const projects: Project[] = [
     .panel--jester {
       grid-column: 1 / -1;
     }
-
   }
 
   /* página de HQ: três tiras, com a sarjeta vertical em um ponto diferente de cada uma */

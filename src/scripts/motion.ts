@@ -20,23 +20,27 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', (context) => {
     scrollTrigger: { trigger: '.hero', start: '30% top', toggleActions: 'play none none reverse' },
   });
 
-  // projetos: cada painel é impresso da esquerda para a direita, uma vez
+  // projetos: o painel entra inteiro, nunca recortado, e começa assim que a borda de cima aparece na tela
   const panels = all<HTMLElement>('.panel');
-  const hidden = (panel: Element) => (panel as HTMLElement).style.clipPath !== '';
-  const reveal = (targets: Element[]) =>
-    gsap.to(targets.filter(hidden), {
-      clipPath: 'inset(0% 0% 0% 0%)',
-      duration: 0.5,
-      ease: 'power4.out',
-      stagger: 0.08,
-      clearProps: 'clipPath',
-    });
-  gsap.set(panels, { clipPath: 'inset(0% 100% 0% 0%)' });
-  ScrollTrigger.batch(panels, { start: 'top 80%', once: true, onEnter: reveal });
+  const hidden = (panel: Element) => (panel as HTMLElement).style.opacity === '0';
+  gsap.set(panels, { opacity: 0, y: 20 });
+  ScrollTrigger.batch(panels, {
+    start: 'top bottom',
+    once: true,
+    onEnter: (targets) =>
+      gsap.to(targets.filter(hidden), {
+        opacity: 1,
+        y: 0,
+        duration: 0.2,
+        ease: 'power4.out',
+        stagger: 0.03,
+        clearProps: 'opacity,transform',
+      }),
+  });
   // quem chega pelo teclado vê o painel na hora, sem animação
   const onFocus = (event: FocusEvent) => {
     const panel = (event.target as Element).closest('.panel');
-    if (panel && hidden(panel)) gsap.set(panel, { clearProps: 'clipPath', overwrite: true });
+    if (panel && hidden(panel)) gsap.set(panel, { clearProps: 'opacity,transform', overwrite: true });
   };
   addEventListener('focusin', onFocus);
 

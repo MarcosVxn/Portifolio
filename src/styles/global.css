@@ -165,6 +165,7 @@ a {
 /* painel ainda não revelado também sai na impressão */
 @media print {
   .panel {
-    clip-path: none !important;
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
