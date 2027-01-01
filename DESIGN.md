@@ -62,7 +62,7 @@ Posicionamento: Back-end & AI Engineering (Java, Spring Boot & Sistemas).
 
 A ousadia fica em um lugar só: o hero, com duas mãos de gravura e um fio tenso entre elas. O resto da página é quieto e legível, porque o recrutador precisa de 10 segundos.
 
-**Motivo.** Um fio só amarra a página. Ele estica entre as mãos do hero e arrebenta; no mesmo ponto começa a descer pela margem direita, a partir da marca de registro, dobra na borda rasgada do Contato e termina com uma viúva-negra original em linha branca de xilogravura. Ela mora atrás do papel: aparece na margem e nas sarjetas, some embaixo da Stack e só fica de frente no Contato. Sem teia. Nada lembra o Homem-Aranha: sem máscara, emblema ou padrão de traje.
+**Motivo.** Um fio só amarra a página. Ele estica entre as mãos do hero e arrebenta; no mesmo ponto começa a descer pela margem direita, a partir da marca de registro, dobra na borda rasgada do Contato e termina com uma viúva-negra original em linha branca de xilogravura. Ela desce pela margem à vista o tempo todo, com as pernas recolhidas ao longo do fio, e só cresce e abre as pernas no Contato. Sem teia. Nada lembra o Homem-Aranha: sem máscara, emblema ou padrão de traje.
 
 ## Colors
 
@@ -135,7 +135,7 @@ DESKTOP                                 CELULAR
 └───────────────────────────────┘
 ```
 
-No desktop o fio desce a `--rail` da borda direita, dentro da margem. Camadas: fio em 2, painéis e Stack em 1, aranha em 0.
+O fio desce a `--rail` da borda direita, dentro da margem. Fio e aranha ficam na camada 2, na frente de tudo e sem receber clique; painéis e Stack ficam em 1. Na descida a aranha tem a largura da margem, então não cobre texto, botão ou link nem sai da janela.
 
 Texto alinhado à esquerda. Só o hero é centrado, porque fica entre as duas mãos.
 
@@ -162,7 +162,7 @@ Movimento:
 - Painéis de projeto entram como carimbo: inteiros, em 0,16s, assim que a borda de cima aparece. Depois a sombra do InduTime sai de trás do papel e o selo do Jester Vision bate, sem elástico. Texto nunca é recortado no meio do scroll.
 - Hover por CSS, 140ms `cubic-bezier(.23,1,.32,1)`, só em `(hover:hover) and (pointer:fine)`.
 - Hero: o CSS define o estado final e o GSAP anima a partir do inicial. Entrada de até 1.1s, que qualquer wheel, toque ou tecla conclui. O fio estica com o scroll e arrebenta aos 30% do hero.
-- Fio e aranha: uma linha do tempo só, com `scrub`. A ponta anda em velocidade constante e para quando a página para. No fim a aranha balança no máximo 2 graus. Abaixo de 48rem só o fio desce pela margem, e ela espera no Contato.
+- Fio e aranha: uma linha do tempo só, com `scrub`. A ponta anda em velocidade constante e para quando a página para. As pernas dão o passo com o scroll, nunca sozinhas. No fim a aranha balança no máximo 2 graus. No celular é igual, na escala da margem de 16px.
 - Movimento reduzido: tudo visível e sem deslocamento, com o fio inteiro parado e a aranha pendurada no Contato.
 
 ## Do's and Don'ts

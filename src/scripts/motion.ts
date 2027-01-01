@@ -81,55 +81,67 @@ function stampPanel(panel: HTMLElement) {
 
 // Um fio só, do hero ao contato, preso ao scroll: quando a página para, ele para.
 // O fio do hero arrebenta e, no mesmo ponto, este começa a descer pela margem, dobra na borda do contato e termina com a aranha.
-gsap
-  .matchMedia()
-  .add({ motion: '(prefers-reduced-motion: no-preference)', wide: '(min-width: 48rem)' }, ({ conditions }) => {
-    if (!conditions!.motion) return;
+gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+  const [rail, turn, line] = all<HTMLElement>('.rail, .turn, .line');
+  const down = () => rail.offsetHeight;
+  const across = () => turn.offsetWidth;
+  const drop = () => line.offsetHeight;
 
-    const [rail, turn, line] = all<HTMLElement>('.rail, .turn, .line');
-    const down = () => rail.offsetHeight;
-    const across = () => turn.offsetWidth;
-    const drop = () => line.offsetHeight;
+  // Na descida ela recolhe as pernas ao longo do fio e fica do tamanho da margem: não cobre texto nem sai da janela.
+  // Recolhida, ocupa até 62 das 240 unidades do desenho para cada lado do fio.
+  const small = () => {
+    const outside = rail.parentElement!.clientWidth - rail.offsetLeft;
+    const margin = parseFloat(getComputedStyle(document.querySelector('#stack .sheet')!).paddingRight);
+    return Math.min(outside, margin - outside) / ((62 / 240) * turn.parentElement!.offsetWidth);
+  };
 
-    const swing = gsap.to([line, '.spider'], {
-      keyframes: { rotation: [0, 2, -1.3, 0.8, -0.4, 0], easeEach: 'sine.inOut' },
-      duration: 2.6,
-      paused: true,
-    });
-
-    // a duração de cada trecho é o comprimento dele, então a ponta anda em velocidade constante
-    const timeline = gsap
-      .timeline({
-        defaults: { ease: 'none' },
-        onComplete: () => void (swing.isActive() || swing.restart()),
-        scrollTrigger: {
-          trigger: '.hero',
-          start: '30% top',
-          endTrigger: '#contato',
-          end: 'clamp(bottom bottom)',
-          scrub: 0.4,
-          invalidateOnRefresh: true,
-        },
-      })
-      .fromTo(rail, { scaleY: 0 }, { scaleY: 1, duration: down() }, 0)
-      .addLabel('edge')
-      .fromTo(turn, { scaleX: 0 }, { scaleX: 1, duration: across() }, 'edge')
-      .addLabel('hang')
-      .fromTo(line, { scaleY: 0 }, { scaleY: 1, duration: drop() }, 'hang')
-      .fromTo('.spider', { y: () => -drop() }, { y: 0, duration: drop(), immediateRender: false }, 'hang');
-
-    // no celular não há margem para ela: só o fio desce, e a aranha espera no contato
-    if (!conditions!.wide) return void gsap.set('.spider', { y: () => -drop() });
-
-    timeline
-      .fromTo('.spider', { x: across, y: () => -drop() - down() }, { y: () => -drop(), duration: down() }, 0)
-      .to('.spider', { x: 0, duration: across() }, 'edge')
-      .to(
-        '.spider > svg',
-        { keyframes: { rotation: [0, 3, -3, 3, -3, 3, -3, 3, 0], easeEach: 'sine.inOut' }, duration: down() },
-        0,
-      );
+  const swing = gsap.to([line, '.spider'], {
+    keyframes: { rotation: [0, 2, -1.3, 0.8, -0.4, 0], easeEach: 'sine.inOut' },
+    duration: 2.6,
+    paused: true,
   });
+
+  // a duração de cada trecho é o comprimento dele, então a ponta anda em velocidade constante
+  const timeline = gsap
+    .timeline({
+      defaults: { ease: 'none' },
+      onComplete: () => void (swing.isActive() || swing.restart()),
+      scrollTrigger: {
+        trigger: '.hero',
+        start: '30% top',
+        endTrigger: '#contato',
+        end: 'clamp(bottom bottom)',
+        scrub: 0.4,
+        invalidateOnRefresh: true,
+      },
+    })
+    .fromTo(rail, { scaleY: 0 }, { scaleY: 1, duration: down() }, 0)
+    .fromTo('.spider', { x: across, y: () => -drop() - down() }, { y: () => -drop(), duration: down() }, 0)
+    .addLabel('edge')
+    .fromTo(turn, { scaleX: 0 }, { scaleX: 1, duration: across() }, 'edge')
+    .to('.spider', { x: 0, duration: across() }, 'edge')
+    .addLabel('hang')
+    .fromTo(line, { scaleY: 0 }, { scaleY: 1, duration: drop() }, 'hang')
+    .to('.spider', { y: 0, duration: drop() }, 'hang')
+    // chegando ao contato ela cresce e abre as pernas
+    .fromTo('.spider > svg', { scale: small }, { scale: 1, duration: across() + drop() }, 'edge');
+
+  // o passo: pernas vizinhas se movem em sentidos opostos, uma passada a cada 1/40 da descida
+  const STEPS = 40;
+  all<SVGGElement>('.spider .leg').forEach((leg, i) => {
+    const fold = Number(leg.dataset.fold);
+    const step = i % 4 === 0 || i % 4 === 3 ? 3 : -3;
+    const svgOrigin = leg.dataset.hip;
+    timeline
+      .fromTo(
+        leg,
+        { svgOrigin, rotation: fold - step },
+        { rotation: fold + step, duration: down() / STEPS, ease: 'sine.inOut', repeat: STEPS - 1, yoyo: true },
+        0,
+      )
+      .to(leg, { rotation: 0, duration: across() + drop() }, 'edge');
+  });
+});
 
 function enterHero() {
   const hands = all<HTMLElement>('.hand');
