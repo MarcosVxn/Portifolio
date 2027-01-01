@@ -69,4 +69,3 @@ As marcas pertencem aos seus donos e aparecem só para identificar a tecnologia.
 
 - **Testar em um celular de verdade.** A verificação usou o Chrome com tela de celular simulada. Falta conferir toque, barra de endereço e fluidez em um aparelho, e o Safari.
 - **Conferir o link do LinkedIn.** O site bloqueia verificação automática (resposta 999). Os outros links responderam em 31/12/2026.
-- **Endereço do site.** Sem domínio definido, a página não tem URL canônica nem imagem de prévia para redes sociais.
