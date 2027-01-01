@@ -12,6 +12,21 @@ import Stack from '../components/Stack.astro';
 import Education from '../components/Education.astro';
 import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
+
+const title = 'Marcos Vinicius (MarcosVxn) · Back-end & AI Engineering';
+const description =
+  'Back-end & AI Engineering com Java, Spring Boot & Sistemas. ADS no SENAI, em São Carlos/SP. Buscando estágio presencial, híbrido ou remoto.';
+// o domínio vem do `site` em astro.config.mjs
+const url = Astro.site!.href;
+const image = new URL('/og.jpg', Astro.site).href;
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Marcos Vinicius',
+  alternateName: 'MarcosVxn',
+  url,
+  sameAs: ['https://github.com/MarcosVxn', 'https://www.linkedin.com/in/marcosvxn'],
+};
 ---
 
 <!doctype html>
@@ -19,11 +34,21 @@ import Footer from '../components/Footer.astro';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Marcos Vinicius (MarcosVxn) · Back-end & AI Engineering</title>
-    <meta
-      name="description"
-      content="Back-end & AI Engineering com Java, Spring Boot & Sistemas. ADS no SENAI, em São Carlos/SP. Buscando estágio presencial, híbrido ou remoto."
-    />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:url" content={url} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Topo do portfólio: o nome MarcosVxn entre duas mãos de gravura ligadas por um fio" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={image} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />
     <meta name="theme-color" content="#080708" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href={gothicFont} as="font" type="font/woff2" crossorigin />

@@ -14,7 +14,7 @@ npm install
 npm run dev
 ```
 
-O site abre em http://localhost:4321.
+O site abre na porta 4321 da sua máquina.
 
 | Comando | O que faz |
 |---|---|
@@ -37,6 +37,8 @@ O site abre em http://localhost:4321.
 | Topo e rodapé | `src/components/Topbar.astro` e `src/components/Footer.astro` |
 | Aranha | `src/assets/spider.svg`. Para usar PNG ou WebP, veja o comentário em `Contact.astro` |
 | Texto do hero e posição das mãos | `src/components/Hero.astro` |
+| Domínio | `astro.config.mjs`, `public/CNAME`, `public/robots.txt` e `public/sitemap.xml` |
+| Imagem de compartilhamento | `public/og.jpg`, uma captura do hero em 1200×630 |
 | Cores, fontes e tamanhos | `src/styles/global.css` |
 | Animações | `src/scripts/motion.ts` |
 
