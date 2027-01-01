@@ -43,6 +43,9 @@ const radar = [
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    hyphens: auto;
     padding: clamp(1.25rem, 2.6vw, 2.5rem);
     border: 3px solid var(--border-gutter);
     background: var(--surface-soot);
@@ -83,10 +86,20 @@ const radar = [
     gap: 0.9rem;
   }
 
+  /* lado a lado enquanto couber; com o texto ampliado o rótulo sobe */
   dl div {
-    display: grid;
-    grid-template-columns: 6rem 1fr;
+    display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
+  }
+
+  dt {
+    flex: 0 0 6rem;
+  }
+
+  dd {
+    flex: 1 1 12rem;
+    min-width: 0;
   }
 
   @media (min-width: 62rem) {
