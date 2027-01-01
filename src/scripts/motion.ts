@@ -20,24 +20,7 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', (context) => {
     scrollTrigger: { trigger: '.hero', start: '30% top', toggleActions: 'play none none reverse' },
   });
 
-  // projetos: cada painel é carimbado inteiro, nunca recortado, assim que a borda de cima aparece na tela
-  const panels = all<HTMLElement>('.panel');
-  const stamps = new Map(panels.map((panel) => [panel as Element, stampPanel(panel)]));
-  ScrollTrigger.batch(panels, {
-    start: 'top bottom',
-    once: true,
-    onEnter: (targets) =>
-      targets.forEach((panel, i) => {
-        const stamp = stamps.get(panel)!;
-        if (!stamp.progress()) stamp.delay(i * 0.04).restart(true);
-      }),
-  });
-  // quem chega pelo teclado vê o painel na hora, sem animação
-  const onFocus = (event: FocusEvent) => {
-    const panel = (event.target as Element).closest('.panel');
-    if (panel) stamps.get(panel)!.progress(1);
-  };
-  addEventListener('focusin', onFocus);
+  const leave = enterProjects();
 
   all<HTMLElement>('.stamped').forEach((title) => {
     gsap.from(title, {
@@ -55,28 +38,67 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', (context) => {
     if (root.classList.contains('anim')) context.add(enterHero);
   });
 
-  return () => removeEventListener('focusin', onFocus);
+  return leave;
 });
 
-// primeiro a folha bate, depois a tinta assenta: a sombra do InduTime sai de trás do papel e o selo do Jester Vision bate por cima
-function stampPanel(panel: HTMLElement) {
-  const timeline = gsap.timeline({ paused: true, defaults: { ease: 'power4.out' } });
-  timeline.from(panel, { scale: 1.03, opacity: 0, duration: 0.16, clearProps: 'transform,opacity' });
+// Projetos: cada quadro chega inteiro da lateral, trava, e 0,12s depois a tinta bate. Só a tinta é recortada, nunca o texto.
+function enterProjects() {
+  const scene = (selector: string, from: gsap.TweenVars, hit?: (timeline: gsap.core.Timeline) => void) => {
+    const element = document.querySelector<HTMLElement>(selector)!;
+    const timeline = gsap
+      .timeline({ paused: true, defaults: { ease: 'power4.out' } })
+      .from(element, { ...from, duration: 0.28, clearProps: 'transform' })
+      .from(element, { opacity: 0, duration: 0.1, ease: 'none', clearProps: 'opacity' }, 0)
+      .addLabel('hit', '+=0.12');
+    hit?.(timeline);
+    return { element, timeline };
+  };
+  const pop = (target: string) => (timeline: gsap.core.Timeline) =>
+    timeline.from(target, { scale: 0.7, opacity: 0, duration: 0.16, clearProps: 'transform,opacity' }, 'hit');
 
-  // recorte só do lado de fora do papel: revela a sombra e não encosta no texto
-  const sheet = panel.querySelector('.panel--indutime article');
-  if (sheet) {
-    const [shut, open] = ['inset(0px 0px 0px 0px)', 'inset(0px -12px -12px 0px)'];
-    timeline.fromTo(sheet, { clipPath: shut }, { clipPath: open, duration: 0.2, clearProps: 'clipPath' }, 0.12);
-  }
+  const scenes = [
+    scene('#projetos .head', { x: -32 }, pop('.ink--splash')),
+    scene('.panel--indutime', { x: -60 }, (timeline) =>
+      timeline.fromTo(
+        '.ink--slash',
+        { clipPath: 'polygon(0% 0%, 0% 0%, -40% 100%, -40% 100%)' },
+        { clipPath: 'polygon(0% 0%, 140% 0%, 100% 100%, -40% 100%)', duration: 0.18, clearProps: 'clipPath' },
+        'hit',
+      ),
+    ),
+    scene('.panel--rollsmetal', { x: 60 }, (timeline) =>
+      timeline.from('.marker', { scaleX: 0, duration: 0.14, clearProps: 'transform' }, 'hit'),
+    ),
+    scene('.panel--vitrinni', { x: 60 }, pop('.panel--vitrinni .hatch i')),
+    scene('.panel--jester', { x: -40, y: 40 }, (timeline) =>
+      timeline
+        .from('#projetos .stamp', { scale: 1.35, rotation: -7, duration: 0.14, ease: 'power3.in', clearProps: 'transform' }, 'hit')
+        .from('#projetos .stamp', { opacity: 0, duration: 0.05, ease: 'none', clearProps: 'opacity' }, 'hit'),
+    ),
+    scene('.archive', { x: -32 }),
+  ];
 
-  const seal = panel.querySelector('.stamp');
-  if (seal) {
-    timeline
-      .fromTo(seal, { scale: 1.4, opacity: 0 }, { scale: 0.96, opacity: 1, duration: 0.14 }, 0.16)
-      .to(seal, { scale: 1, duration: 0.14, ease: 'power2.out', clearProps: 'transform,opacity' });
-  }
-  return timeline;
+  // sempre na ordem da página: quem aparece puxa os anteriores, e cada um sai 0,14s depois do outro
+  let next = 0;
+  let free = 0;
+  const play = (last: number) => {
+    for (; next <= last; next++) {
+      const { timeline } = scenes[next];
+      if (timeline.progress()) continue;
+      free = Math.max(free, gsap.ticker.time);
+      timeline.delay(free - gsap.ticker.time).restart(true);
+      free += 0.14;
+    }
+  };
+  scenes.forEach(({ element }, i) =>
+    ScrollTrigger.create({ trigger: element, start: 'top 85%', once: true, onEnter: () => play(i) }),
+  );
+
+  // quem chega pelo teclado vê o quadro na hora, sem animação
+  const onFocus = (event: FocusEvent) =>
+    scenes.find(({ element }) => element.contains(event.target as Node))?.timeline.progress(1);
+  addEventListener('focusin', onFocus);
+  return () => removeEventListener('focusin', onFocus);
 }
 
 // Um fio só, do hero ao contato, preso ao scroll: quando a página para, ele para.

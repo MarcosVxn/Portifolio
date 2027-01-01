@@ -101,12 +101,12 @@ Consequências: `--accent-crimson-ink` passa como traço, não como texto. Sobre
 - **Grenze Gotisch:** nome, títulos de seção e nomes de projeto. Sempre em caixa mista, porque blackletter em caixa alta não se lê.
 - **Archivo:** todo o resto. Legendas (stack do projeto, período, papel) em caixa alta condensada, `wdth` 62 a 75.
 - **Mono do sistema:** GitHub e LinkedIn no hero e o nome sob os ícones da Stack. Nenhum arquivo de fonte a mais.
-- **Escala:** cinco degraus (`--text-display`, `--text-title`, `--text-lead`, `--text-body`, `--text-caption`) e um rótulo de 11px (`--text-label`), só para o nome sob os ícones. Só o nome do hero foge deles: é medido em `vw` para caber entre as pontas dos dedos.
+- **Escala:** cinco degraus (`--text-display`, `--text-title`, `--text-lead`, `--text-body`, `--text-caption`) e um rótulo de 11px (`--text-label`), só para o nome sob os ícones. O nome do hero foge deles: é medido em `vw` para caber entre as pontas dos dedos. Em Projetos, o título da seção usa 1,2 vez o `--text-display`, e o do InduTime escala com a largura da página de HQ (`cqi`).
 - Corpo de pelo menos 16px e medida de até 68 caracteres. Nenhum texto abaixo de 14px, menos o nome sob os ícones: é reforço, porque a legenda de 15px traz a informação completa.
 
 ## Layout
 
-Página única. Os projetos formam uma página de HQ: painéis de tamanhos diferentes, separados por sarjetas de 12 a 24px. O InduTime é o maior.
+Página única. Os projetos formam uma página de HQ com sarjetas diagonais: InduTime à esquerda, RollsMetal e Vitrinni à direita, Jester Vision em faixa embaixo. Sense e FaleFácil ficam fora dos quadros, na linha "Arquivo anterior". As diagonais são medidas em `cqi`, então a página guarda a mesma inclinação em qualquer largura. Abaixo de 68rem os quadros empilham, com um corte leve nas divisórias.
 
 ```
 DESKTOP                                 CELULAR
@@ -116,13 +116,15 @@ DESKTOP                                 CELULAR
 │    └──────── fio ───────┘     │       │MarcosVxn│
 │        botão  links           │       │ botão   │
 │+          ROLE               +│       │mão ⟶    │
-│ ┌─────────────────┐ ┌───────┐ │       ├─────────┤
-│ │ InduTime        │ │ Rolls │ │       │InduTime │
-│ ├──────────────┬──┴─┴───────┤ │       ├─────────┤
-│ │ Vitrinni     │ Jester     │ │       │Rolls    │
-│ ├──────────┬───┴────────────┤ │       ├─────────┤
-│ │ Sense    │ FaleFácil      │ │       │...      │
-│ └──────────┴────────────────┘ │       └─────────┘
+│ Projetos                      │       ├─────────┤
+│ ┌────────────────╱╱─────────┐ │       │InduTime │
+│ │ InduTime      ╱╱ Rolls    │ │       ├─────────┤
+│ │              ╱╱───────────┤ │       │Rolls    │
+│ │             ╱╱ Vitrinni   │ │       ├─────────┤
+│ ├────────────╱╱─────────────┤ │       │...      │
+│ │[em obras]  Jester Vision  │ │       ├─────────┤
+│ └───────────────────────────┘ │       │Arquivo  │
+│ Arquivo anterior: Sense, Fale │       └─────────┘
 ├──── rasgo carmesim ───────────┤
 │ Stack: 3 grupos de ícones     │
 │ Estudando: 6 ícones           │
@@ -141,15 +143,16 @@ Texto alinhado à esquerda. Só o hero é centrado, porque fica entre as duas m�
 
 ## Elevation & Depth
 
-Sem sombra difusa. Profundidade vem de borda ou de sombra sólida deslocada. Retícula de pontos a cada 4px com `radial-gradient` e grão como tile estático, sem filtro ao vivo.
+Sem sombra difusa. Profundidade vem de borda, de sombra sólida deslocada ou de tinta: hachura diagonal fina e respingos, sem padrão de pontos. Grão como tile estático, sem filtro ao vivo.
 
 ## Shapes
 
-Sem raio, menos no ponto de status. Rasgos de papel com `clip-path`, calculados no build por `src/components/tear.ts`.
+Sem raio, menos no ponto de status. Rasgos de papel e contornos dos quadros com `clip-path`, calculados no build por `src/components/tear.ts`. O recorte fica nas folhas de fundo, nunca no texto. Hachura, respingo e golpe são SVGs em `src/assets/ink/`, usados como máscara e pintados com a cor do lugar.
 
 ## Components
 
-- **Painel:** fundo soot e borda de 3px em gutter. InduTime em papel com sombra carmesim; Jester Vision com borda tracejada. Hover com `translate(-4px,-4px)` e sombra `4px 4px 0 var(--accent-crimson)`.
+- **Quadro:** folha soot com borda de 3 a 4px em bone, irregular. InduTime em papel, com hachura em dois cantos e um golpe carmesim na base. RollsMetal com marca-texto reto em ameixa só atrás de "Back-end". Vitrinni com hachura discreta. Jester Vision com borda de giz. Só os links são clicáveis.
+- **Link de projeto:** texto com seta e traço de tinta embaixo, área de toque de 44px. No hover o traço engrossa.
 - **Botão principal:** carmesim com sombra `4px 4px 0 var(--text-bone)`. No hover afunda 2px, sem transição.
 - **Ícone da Stack:** ícone com o nome curto embaixo, em `--text-ash`, que passa a `--text-bone` no destaque. A legenda completa abre no hover, no foco e no toque, e a faixa embaixo de cada nome é reservada para ela. `aria-label` igual à legenda.
 - **Link de ação:** `:active` com `scale(.98)` em 100ms. `:focus-visible` com contorno sólido de 3px, visível em ink e em bone.
@@ -159,7 +162,7 @@ Sem raio, menos no ponto de status. Rasgos de papel com `clip-path`, calculados 
 Movimento:
 
 - Só `transform`, `opacity`, `clip-path`. Reveals rodam uma vez.
-- Painéis de projeto entram como carimbo: inteiros, em 0,16s, assim que a borda de cima aparece. Depois a sombra do InduTime sai de trás do papel e o selo do Jester Vision bate, sem elástico. Texto nunca é recortado no meio do scroll.
+- Quadros de Projetos chegam inteiros da lateral em 0,28s, sempre na ordem da página, quando o topo passa de 85% da janela. Travou, 0,12s depois a tinta bate: respingo do título, golpe do InduTime, marca-texto do RollsMetal, hachura do Vitrinni e selo do Jester Vision, sem elástico. Só a tinta é recortada, nunca o texto. Foco pelo teclado mostra o quadro na hora.
 - Hover por CSS, 140ms `cubic-bezier(.23,1,.32,1)`, só em `(hover:hover) and (pointer:fine)`.
 - Hero: o CSS define o estado final e o GSAP anima a partir do inicial. Entrada de até 1.1s, que qualquer wheel, toque ou tecla conclui. O fio estica com o scroll e arrebenta aos 30% do hero.
 - Fio e aranha: uma linha do tempo só, com `scrub`. A ponta anda em velocidade constante e para quando a página para. As pernas dão o passo com o scroll, nunca sozinhas. No fim a aranha balança no máximo 2 graus. No celular é igual, na escala da margem de 16px.
@@ -177,6 +180,6 @@ Movimento:
 |---|---|---|
 | design-taste-frontend | Pelo menos 8 seções | As 5 do conteúdo aprovado |
 | frontend-design | Evitar legendas em caixa alta | Legendas condensadas em caixa alta |
-| impeccable | Evitar sombra dura deslocada | Sombra sólida no InduTime, no botão principal, nos ícones e no hover |
+| impeccable | Evitar sombra dura deslocada | Sombra sólida no botão principal e nos ícones |
 | mobile-native | `100svh` no hero | `100dvh` |
 | emil-design-eng | `:active` com scale .97 em 160ms | scale .98 em 100ms |

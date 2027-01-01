@@ -38,8 +38,6 @@
   --ease: cubic-bezier(0.23, 1, 0.32, 1);
 
   --grain: url('../assets/grain.png');
-  /* retícula de 4px */
-  --dots: radial-gradient(circle, currentColor 0.9px, transparent 1.1px) 0 0 / 4px 4px;
 }
 
 /* no celular a margem é estreita: o fio corre no meio dela */
@@ -180,14 +178,11 @@ a {
   }
 }
 
-/* painel ainda não revelado também sai na impressão */
+/* quadro ainda não revelado também sai na impressão */
 @media print {
-  .panel {
+  #projetos :is(.head, .panel, .archive, .ink, .hatch i, .marker, .stamp) {
     opacity: 1 !important;
     transform: none !important;
-  }
-
-  .panel .stamp {
-    opacity: 1 !important;
+    clip-path: none !important;
   }
 }
