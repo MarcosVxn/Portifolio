@@ -7,18 +7,20 @@ const EMAIL = 'marcosjoaomj76@gmail.com';
 
 <section id="contato" aria-labelledby="contato-titulo" style={{ '--shape': tear(41, 'flat') }}>
   <div class="sheet">
-    {/* para usar uma gravura em PNG ou WebP, troque <Spider /> por <img>: o fio prende no meio do topo da imagem */}
-    <div class="drop" aria-hidden="true">
-      <i></i>
-      <div class="spider"><Spider /></div>
-    </div>
-
     <h2 id="contato-titulo">Contato</h2>
     <a class="email" href={`mailto:${EMAIL}`}>{EMAIL}</a>
     <ul>
       <li><a class="button" href="https://github.com/MarcosVxn">GitHub</a></li>
       <li><a class="button" href="https://www.linkedin.com/in/marcosvxn">LinkedIn</a></li>
     </ul>
+  </div>
+
+  {/* fora do .sheet para não ser recortada: no scroll ela vem do hero até aqui.
+      Para usar uma gravura em PNG ou WebP, troque <Spider /> por <img>: o fio prende no meio do topo da imagem */}
+  <div class="drop" aria-hidden="true">
+    <i class="turn"></i>
+    <i class="line"></i>
+    <div class="spider"><Spider /></div>
   </div>
 </section>
 
@@ -62,33 +64,49 @@ const EMAIL = 'marcosjoaomj76@gmail.com';
     gap: 0.75rem;
   }
 
-  /* fio e aranha: o fio cresce de cima, a aranha desce na ponta dele e o conjunto balança pelo topo */
+  /* posição final. O fio chega pela margem (.rail), dobra na borda rasgada (.turn) e desce (.line) com a aranha na ponta */
   .drop {
     --spider: clamp(6.25rem, 14vw, 12.5rem);
     --thread: clamp(3.75rem, 12vw, 11rem);
+    --right: max(var(--page), 8vw);
     position: absolute;
     top: 0;
-    right: max(var(--page), 8vw);
+    right: var(--right);
     width: var(--spider);
     padding-top: var(--thread);
-    transform-origin: 50% 0;
     pointer-events: none;
   }
 
   .drop i {
     position: absolute;
     top: 0;
+    background: var(--accent-crimson-ink);
+  }
+
+  .line {
     left: calc(50% - 0.5px);
     width: 1px;
     height: var(--thread);
-    background: var(--text-bone);
     transform-origin: 50% 0;
+  }
+
+  .turn {
+    left: 50%;
+    width: calc(var(--right) + var(--spider) / 2 - var(--rail));
+    height: 1px;
+    transform-origin: 100% 0;
+  }
+
+  /* balança em torno do ponto onde o fio prende */
+  .spider {
+    transform-origin: 50% calc(-1 * var(--thread));
   }
 
   .spider > :global(*) {
     display: block;
     width: 100%;
     height: auto;
+    transform-origin: 50% 0;
   }
 
   @media (min-width: 48rem) {

@@ -6,6 +6,7 @@ import sansFont from '@fontsource-variable/archivo/files/archivo-latin-wdth-norm
 import '../styles/global.css';
 import Topbar from '../components/Topbar.astro';
 import Hero from '../components/Hero.astro';
+import Thread from '../components/Thread.astro';
 import Projects from '../components/Projects.astro';
 import Stack from '../components/Stack.astro';
 import Education from '../components/Education.astro';
@@ -39,9 +40,11 @@ import Footer from '../components/Footer.astro';
     <Topbar />
     <main>
       <Hero />
-      <Projects />
-      <Stack />
-      <Education />
+      <Thread>
+        <Projects />
+        <Stack />
+        <Education />
+      </Thread>
       <Contact />
     </main>
     <Footer />

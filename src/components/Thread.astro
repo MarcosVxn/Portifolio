@@ -1,0 +1,27 @@
+---
+// O fio que liga o hero ao contato: nasce na marca de registro do canto do hero e corre pela margem direita.
+---
+
+<div class="run">
+  <i class="rail" aria-hidden="true"></i>
+  <slot />
+</div>
+
+<style>
+  .run {
+    position: relative;
+  }
+
+  /* z-index 2: o fio passa por cima do papel. Painéis e Stack ficam em 1 e a aranha em 0, sempre por baixo deles */
+  .rail {
+    position: absolute;
+    z-index: 2;
+    top: calc(-1 * var(--mark-inset) - 8px);
+    right: var(--rail);
+    bottom: 0;
+    width: 1px;
+    background: var(--accent-crimson-ink);
+    transform-origin: 50% 0;
+    pointer-events: none;
+  }
+</style>

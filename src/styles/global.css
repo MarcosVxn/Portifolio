@@ -30,11 +30,21 @@
   --gutter: clamp(12px, 1.6vw, 24px);
   --page: clamp(1rem, 4vw, 4rem);
   --topbar: 3.25rem;
+  /* marcas de registro do hero e distância do fio até a borda direita: ele desce do centro da marca */
+  --mark-inset: clamp(10px, 1.6vw, 24px);
+  --rail: calc(var(--mark-inset) + 8px);
   --ease: cubic-bezier(0.23, 1, 0.32, 1);
 
   --grain: url('../assets/grain.png');
   /* retícula de 4px */
   --dots: radial-gradient(circle, currentColor 0.9px, transparent 1.1px) 0 0 / 4px 4px;
+}
+
+/* no celular a margem é estreita: o fio corre no meio dela */
+@media (max-width: 47.99rem) {
+  :root {
+    --rail: 0.5rem;
+  }
 }
 
 *,
@@ -59,6 +69,11 @@ body {
   background: var(--grain) var(--bg-ink);
   color: var(--text-bone);
   font: 400 var(--text-body) / 1.55 var(--sans);
+}
+
+/* a aranha desce encostada na borda direita, com parte das pernas para fora da tela */
+main {
+  overflow-x: clip;
 }
 
 h1,
@@ -168,5 +183,9 @@ a {
   .panel {
     opacity: 1 !important;
     transform: none !important;
+  }
+
+  .panel .stamp {
+    opacity: 1 !important;
   }
 }

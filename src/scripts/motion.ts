@@ -20,27 +20,22 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', (context) => {
     scrollTrigger: { trigger: '.hero', start: '30% top', toggleActions: 'play none none reverse' },
   });
 
-  // projetos: o painel entra inteiro, nunca recortado, e começa assim que a borda de cima aparece na tela
+  // projetos: cada painel é carimbado inteiro, nunca recortado, assim que a borda de cima aparece na tela
   const panels = all<HTMLElement>('.panel');
-  const hidden = (panel: Element) => (panel as HTMLElement).style.opacity === '0';
-  gsap.set(panels, { opacity: 0, y: 20 });
+  const stamps = new Map(panels.map((panel) => [panel as Element, stampPanel(panel)]));
   ScrollTrigger.batch(panels, {
     start: 'top bottom',
     once: true,
     onEnter: (targets) =>
-      gsap.to(targets.filter(hidden), {
-        opacity: 1,
-        y: 0,
-        duration: 0.2,
-        ease: 'power4.out',
-        stagger: 0.03,
-        clearProps: 'opacity,transform',
+      targets.forEach((panel, i) => {
+        const stamp = stamps.get(panel)!;
+        if (!stamp.progress()) stamp.delay(i * 0.04).restart(true);
       }),
   });
   // quem chega pelo teclado vê o painel na hora, sem animação
   const onFocus = (event: FocusEvent) => {
     const panel = (event.target as Element).closest('.panel');
-    if (panel && hidden(panel)) gsap.set(panel, { clearProps: 'opacity,transform', overwrite: true });
+    if (panel) stamps.get(panel)!.progress(1);
   };
   addEventListener('focusin', onFocus);
 
@@ -54,28 +49,6 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', (context) => {
     });
   });
 
-  // a aranha desce tensa na ponta do fio, para firme e balança um pouco pelo topo
-  const swing = gsap.to('.drop', {
-    keyframes: { rotation: [0, 2, -1.3, 0.8, -0.4, 0], easeEach: 'sine.inOut' },
-    duration: 2.6,
-    paused: true,
-  });
-  const thread = () => document.querySelector<HTMLElement>('.drop i')!.offsetHeight;
-  gsap
-    .timeline({
-      defaults: { ease: 'none' },
-      onComplete: () => swing.restart(),
-      scrollTrigger: {
-        trigger: '#contato',
-        start: 'top 85%',
-        end: 'clamp(bottom bottom)',
-        scrub: 0.6,
-        invalidateOnRefresh: true,
-      },
-    })
-    .from('.drop i', { scaleY: 0 }, 0)
-    .from('.spider', { y: () => -thread() }, 0);
-
   document.fonts.ready.then(() => ScrollTrigger.refresh());
 
   Promise.all(all<HTMLImageElement>('.hand img').map((img) => img.decode().catch(() => {}))).then(() => {
@@ -84,6 +57,79 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', (context) => {
 
   return () => removeEventListener('focusin', onFocus);
 });
+
+// primeiro a folha bate, depois a tinta assenta: a sombra do InduTime sai de trás do papel e o selo do Jester Vision bate por cima
+function stampPanel(panel: HTMLElement) {
+  const timeline = gsap.timeline({ paused: true, defaults: { ease: 'power4.out' } });
+  timeline.from(panel, { scale: 1.03, opacity: 0, duration: 0.16, clearProps: 'transform,opacity' });
+
+  // recorte só do lado de fora do papel: revela a sombra e não encosta no texto
+  const sheet = panel.querySelector('.panel--indutime article');
+  if (sheet) {
+    const [shut, open] = ['inset(0px 0px 0px 0px)', 'inset(0px -12px -12px 0px)'];
+    timeline.fromTo(sheet, { clipPath: shut }, { clipPath: open, duration: 0.2, clearProps: 'clipPath' }, 0.12);
+  }
+
+  const seal = panel.querySelector('.stamp');
+  if (seal) {
+    timeline
+      .fromTo(seal, { scale: 1.4, opacity: 0 }, { scale: 0.96, opacity: 1, duration: 0.14 }, 0.16)
+      .to(seal, { scale: 1, duration: 0.14, ease: 'power2.out', clearProps: 'transform,opacity' });
+  }
+  return timeline;
+}
+
+// Um fio só, do hero ao contato, preso ao scroll: quando a página para, ele para.
+// O fio do hero arrebenta e, no mesmo ponto, este começa a descer pela margem, dobra na borda do contato e termina com a aranha.
+gsap
+  .matchMedia()
+  .add({ motion: '(prefers-reduced-motion: no-preference)', wide: '(min-width: 48rem)' }, ({ conditions }) => {
+    if (!conditions!.motion) return;
+
+    const [rail, turn, line] = all<HTMLElement>('.rail, .turn, .line');
+    const down = () => rail.offsetHeight;
+    const across = () => turn.offsetWidth;
+    const drop = () => line.offsetHeight;
+
+    const swing = gsap.to([line, '.spider'], {
+      keyframes: { rotation: [0, 2, -1.3, 0.8, -0.4, 0], easeEach: 'sine.inOut' },
+      duration: 2.6,
+      paused: true,
+    });
+
+    // a duração de cada trecho é o comprimento dele, então a ponta anda em velocidade constante
+    const timeline = gsap
+      .timeline({
+        defaults: { ease: 'none' },
+        onComplete: () => void (swing.isActive() || swing.restart()),
+        scrollTrigger: {
+          trigger: '.hero',
+          start: '30% top',
+          endTrigger: '#contato',
+          end: 'clamp(bottom bottom)',
+          scrub: 0.4,
+          invalidateOnRefresh: true,
+        },
+      })
+      .fromTo(rail, { scaleY: 0 }, { scaleY: 1, duration: down() }, 0)
+      .addLabel('edge')
+      .fromTo(turn, { scaleX: 0 }, { scaleX: 1, duration: across() }, 'edge')
+      .addLabel('hang')
+      .fromTo(line, { scaleY: 0 }, { scaleY: 1, duration: drop() }, 'hang')
+      .fromTo('.spider', { y: () => -drop() }, { y: 0, duration: drop(), immediateRender: false }, 'hang');
+
+    // no celular não há margem para ela: só o fio desce, e a aranha espera no contato
+    if (!conditions!.wide) return void gsap.set('.spider', { y: () => -drop() });
+
+    timeline
+      .fromTo('.spider', { x: across, y: () => -drop() - down() }, { y: () => -drop(), duration: down() }, 0)
+      .to('.spider', { x: 0, duration: across() }, 'edge')
+      .to(
+        '.spider > svg',
+        { keyframes: { rotation: [0, 3, -3, 3, -3, 3, -3, 3, 0], easeEach: 'sine.inOut' }, duration: down() },
+        0,
+      );
+  });
 
 function enterHero() {
   const hands = all<HTMLElement>('.hand');
