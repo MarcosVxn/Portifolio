@@ -26,6 +26,8 @@
   --text-lead: clamp(1.1875rem, 1.7vw, 1.5rem);
   --text-body: 1.0625rem;
   --text-caption: 0.9375rem;
+  /* só para o nome sob os ícones da Stack */
+  --text-label: 0.6875rem;
 
   --gutter: clamp(12px, 1.6vw, 24px);
   --page: clamp(1rem, 4vw, 4rem);

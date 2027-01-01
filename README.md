@@ -29,10 +29,11 @@ O site abre em http://localhost:4321.
 | Para mudar | Arquivo |
 |---|---|
 | Projetos | `src/components/Projects.astro`, lista `projects` |
-| Stack | `src/components/Stack.astro`, listas `groups` e `studying` |
+| Stack | `src/components/Stack.astro`, lista `blocks` |
 | Ícones da Stack | `src/components/icons.ts` |
 | Formação e radar de 2027 | `src/components/Education.astro` |
 | E-mail e links de contato | `src/components/Contact.astro` |
+| Fio da margem | `src/components/Thread.astro`. O trecho final fica em `Contact.astro` |
 | Topo e rodapé | `src/components/Topbar.astro` e `src/components/Footer.astro` |
 | Aranha | `src/assets/spider.svg`. Para usar PNG ou WebP, veja o comentário em `Contact.astro` |
 | Texto do hero e posição das mãos | `src/components/Hero.astro` |
@@ -53,8 +54,8 @@ A aranha e o favicon foram desenhados para este site.
 ## Créditos dos ícones
 
 - [Simple Icons](https://simpleicons.org) 16.42.0, CC0 1.0.
-- Java, MySQL e Docker: [Devicon](https://devicon.dev) 2.17.0, [licença MIT](https://github.com/devicons/devicon/blob/v2.17.0/LICENSE), © 2015 konpa.
-- Mockito: desenhado para este site.
+- Java, MySQL, Docker e AWS: [Devicon](https://devicon.dev) 2.17.0, [licença MIT](https://github.com/devicons/devicon/blob/v2.17.0/LICENSE), © 2015 konpa.
+- Agentes de IA e RAG: conceitos sem logo, desenhados para este site.
 
 As marcas pertencem aos seus donos e aparecem só para identificar a tecnologia.
 

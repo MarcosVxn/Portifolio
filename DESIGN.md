@@ -40,6 +40,12 @@ typography:
     lineHeight: 1.3
     letterSpacing: "0.03em"
     fontVariation: "'wdth' 70"
+  label:
+    fontFamily: "ui-monospace, 'Cascadia Mono', Consolas, monospace"
+    fontSize: "0.6875rem"
+    fontWeight: 400
+    lineHeight: 1.3
+    letterSpacing: "0.06em"
 rounded:
   none: "0"
 spacing:
@@ -56,7 +62,7 @@ Posicionamento: Back-end & AI Engineering (Java, Spring Boot & Sistemas).
 
 A ousadia fica em um lugar só: o hero, com duas mãos de gravura e um fio tenso entre elas. O resto da página é quieto e legível, porque o recrutador precisa de 10 segundos.
 
-**Motivo.** Um fio horizontal no hero e um fio vertical no contato, com uma viúva-negra original em linha branca de xilogravura. Sem teia. Nada lembra o Homem-Aranha: sem máscara, emblema ou padrão de traje.
+**Motivo.** Um fio só amarra a página. Ele estica entre as mãos do hero e arrebenta; no mesmo ponto começa a descer pela margem direita, a partir da marca de registro, dobra na borda rasgada do Contato e termina com uma viúva-negra original em linha branca de xilogravura. Ela mora atrás do papel: aparece na margem e nas sarjetas, some embaixo da Stack e só fica de frente no Contato. Sem teia. Nada lembra o Homem-Aranha: sem máscara, emblema ou padrão de traje.
 
 ## Colors
 
@@ -70,7 +76,7 @@ Proporção: cerca de 75% neutros escuros, 15% carmesim, 10% ameixa e ponte. Pap
 | `--text-bone` | Texto principal, traço, folha do InduTime |
 | `--text-ash` | Texto secundário sobre ink e soot |
 | `--accent-crimson` | Preenchimento: etiqueta, botão principal, rasgo, sombra do InduTime, selo |
-| `--accent-crimson-ink` | Traço: fio do hero, sublinhado, ponto de status, ampulheta. Nunca texto |
+| `--accent-crimson-ink` | Traço: o fio, sublinhado, ponto de status, ampulheta. Nunca texto |
 | `--accent-plum` | Fundo do radar e sombra do nome |
 | `--accent-plum-ink` | Rótulos discretos sobre ink e soot |
 | `--bridge-wine` | Ponte entre carmesim e ameixa, para quando os dois precisarem se encontrar. Ainda sem uso |
@@ -94,9 +100,9 @@ Consequências: `--accent-crimson-ink` passa como traço, não como texto. Sobre
 
 - **Grenze Gotisch:** nome, títulos de seção e nomes de projeto. Sempre em caixa mista, porque blackletter em caixa alta não se lê.
 - **Archivo:** todo o resto. Legendas (stack do projeto, período, papel) em caixa alta condensada, `wdth` 62 a 75.
-- **Mono do sistema:** só GitHub e LinkedIn no hero. Nenhum arquivo de fonte a mais.
-- **Escala:** cinco degraus (`--text-display`, `--text-title`, `--text-lead`, `--text-body`, `--text-caption`). Só o nome do hero foge deles: é medido em `vw` para caber entre as pontas dos dedos.
-- Corpo de pelo menos 16px e medida de até 68 caracteres. Nenhum texto abaixo de 14px.
+- **Mono do sistema:** GitHub e LinkedIn no hero e o nome sob os ícones da Stack. Nenhum arquivo de fonte a mais.
+- **Escala:** cinco degraus (`--text-display`, `--text-title`, `--text-lead`, `--text-body`, `--text-caption`) e um rótulo de 11px (`--text-label`), só para o nome sob os ícones. Só o nome do hero foge deles: é medido em `vw` para caber entre as pontas dos dedos.
+- Corpo de pelo menos 16px e medida de até 68 caracteres. Nenhum texto abaixo de 14px, menos o nome sob os ícones: é reforço, porque a legenda de 15px traz a informação completa.
 
 ## Layout
 
@@ -119,7 +125,7 @@ DESKTOP                                 CELULAR
 │ └──────────┴────────────────┘ │       └─────────┘
 ├──── rasgo carmesim ───────────┤
 │ Stack: 3 grupos de ícones     │
-│ Estudando                     │
+│ Estudando: 6 ícones           │
 ├──── rasgo carmesim ───────────┤
 │ Formação     │ No radar 2027  │
 ├──── rasgo discreto ───────────┤
@@ -128,6 +134,8 @@ DESKTOP                                 CELULAR
 │ rodapé                        │
 └───────────────────────────────┘
 ```
+
+No desktop o fio desce a `--rail` da borda direita, dentro da margem. Camadas: fio em 2, painéis e Stack em 1, aranha em 0.
 
 Texto alinhado à esquerda. Só o hero é centrado, porque fica entre as duas mãos.
 
@@ -143,7 +151,7 @@ Sem raio, menos no ponto de status. Rasgos de papel com `clip-path`, calculados 
 
 - **Painel:** fundo soot e borda de 3px em gutter. InduTime em papel com sombra carmesim; Jester Vision com borda tracejada. Hover com `translate(-4px,-4px)` e sombra `4px 4px 0 var(--accent-crimson)`.
 - **Botão principal:** carmesim com sombra `4px 4px 0 var(--text-bone)`. No hover afunda 2px, sem transição.
-- **Ícone da Stack:** só o ícone em repouso. A legenda abre no hover, no foco e no toque, e a faixa embaixo de cada linha é reservada para ela. `aria-label` igual à legenda.
+- **Ícone da Stack:** ícone com o nome curto embaixo, em `--text-ash`, que passa a `--text-bone` no destaque. A legenda completa abre no hover, no foco e no toque, e a faixa embaixo de cada nome é reservada para ela. `aria-label` igual à legenda.
 - **Link de ação:** `:active` com `scale(.98)` em 100ms. `:focus-visible` com contorno sólido de 3px, visível em ink e em bone.
 - **Selo "em obras":** só no Jester Vision.
 - **Divisória:** rasgo carmesim em volta da Stack e rasgo discreto em gutter acima do Contato.
@@ -151,11 +159,11 @@ Sem raio, menos no ponto de status. Rasgos de papel com `clip-path`, calculados 
 Movimento:
 
 - Só `transform`, `opacity`, `clip-path`. Reveals rodam uma vez.
-- Painéis de projeto entram inteiros, em 0,2s, assim que a borda de cima aparece. Texto nunca é recortado no meio do scroll.
+- Painéis de projeto entram como carimbo: inteiros, em 0,16s, assim que a borda de cima aparece. Depois a sombra do InduTime sai de trás do papel e o selo do Jester Vision bate, sem elástico. Texto nunca é recortado no meio do scroll.
 - Hover por CSS, 140ms `cubic-bezier(.23,1,.32,1)`, só em `(hover:hover) and (pointer:fine)`.
 - Hero: o CSS define o estado final e o GSAP anima a partir do inicial. Entrada de até 1.1s, que qualquer wheel, toque ou tecla conclui. O fio estica com o scroll e arrebenta aos 30% do hero.
-- Aranha: desce na ponta do fio com o scroll, para e balança no máximo 2 graus, uma vez por chegada.
-- Movimento reduzido: tudo visível e sem deslocamento, com o fio parado.
+- Fio e aranha: uma linha do tempo só, com `scrub`. A ponta anda em velocidade constante e para quando a página para. No fim a aranha balança no máximo 2 graus. Abaixo de 48rem só o fio desce pela margem, e ela espera no Contato.
+- Movimento reduzido: tudo visível e sem deslocamento, com o fio inteiro parado e a aranha pendurada no Contato.
 
 ## Do's and Don'ts
 
