@@ -24,6 +24,10 @@ O site abre na porta 4321 da sua máquina.
 | `npm run hands` | Baixa as gravuras do Rijksmuseum e refaz as mãos do hero |
 | `npm run grain` | Refaz o tile de grão |
 
+## Publicação
+
+Cada push no `main` publica o site em https://marcosvxn.com pelo GitHub Actions (`.github/workflows/deploy.yml`).
+
 ## Onde mexer
 
 | Para mudar | Arquivo |
