@@ -1,24 +1,39 @@
 ---
-const columns = [
+import { icons } from './icons';
+
+// [ícone, legenda]. Em repouso só o ícone aparece; a legenda sai no hover, no foco e no toque.
+const groups: { title: string; items: [keyof typeof icons, string][] }[] = [
   {
-    title: 'Uso em projeto',
+    title: 'Back-end',
     items: [
-      'Java', 'Spring Boot', 'Spring Data JPA', 'Hibernate', 'Spring Security', 'JWT', 'PostgreSQL', 'MySQL', 'SQL',
-      'JUnit 5', 'Mockito', 'Maven', 'Docker', 'GitHub Actions', 'React', 'JavaScript', 'TypeScript', 'Git',
+      ['java', 'Java'],
+      ['spring', 'Spring Boot · Data JPA · Hibernate · Security · JWT'],
+      ['postgresql', 'PostgreSQL · SQL'],
+      ['mysql', 'MySQL · SQL'],
+      ['junit', 'JUnit 5'],
+      ['mockito', 'Mockito'],
     ],
   },
   {
-    title: 'Estudando',
+    title: 'Front-end',
     items: [
-      'Python', 'FastAPI', 'agentes de IA', 'RAG', 'LangChain', 'LangGraph', 'AWS (preparando CLF-C02 e AIF-C01)',
+      ['react', 'React'],
+      ['javascript', 'JavaScript'],
+    ],
+  },
+  {
+    title: 'Ferramentas',
+    items: [
+      ['maven', 'Maven'],
+      ['docker', 'Docker'],
+      ['actions', 'GitHub Actions'],
+      ['git', 'Git'],
     ],
   },
 ];
 
-const radar = [
-  ['Agora', 'Claude e IA, Java com IA, AWS Essentials, inglês.'],
-  ['Próximos', 'certificações AWS Cloud Practitioner e AI Practitioner, LangChain e RAG, Docker em VPS Linux.'],
-  ['Depois', 'Microsoft AI-103, Go, Google Cloud.'],
+const studying = [
+  'Python', 'FastAPI', 'Agentes de IA', 'RAG', 'LangChain', 'LangGraph', 'AWS (preparando CLF\u2011C02 e AIF\u2011C01)',
 ];
 
 // rasgo de papel: contorno irregular fixo, calculado no build
@@ -34,16 +49,27 @@ const tear = `polygon(${[
 ---
 
 <section id="stack" aria-labelledby="stack-titulo" style={{ '--shape': tear }}>
-  <div class="paper">
+  <div class="sheet">
     <h2 id="stack-titulo">Stack</h2>
-    <div class="columns">
+
+    <h3 class="stamped">Uso em projeto</h3>
+    <div class="groups">
       {
-        columns.map(({ title, items }) => (
+        groups.map(({ title, items }) => (
           <div>
-            <h3 class="stamped">{title}</h3>
-            <ul>
-              {items.map((item) => (
-                <li class:list={[{ wide: item.length > 20 }]}>{item}</li>
+            <h4 class="caps">{title}</h4>
+            <ul class="icons">
+              {items.map(([id, label]) => (
+                <li class:list={{ long: label.length > 20 }}>
+                  <button type="button" aria-label={label}>
+                    <svg viewBox={icons[id].box} aria-hidden="true">
+                      <path d={icons[id].d} />
+                    </svg>
+                  </button>
+                  <span class="tip" aria-hidden="true">
+                    <span class="caps">{label}</span>
+                  </span>
+                </li>
               ))}
             </ul>
           </div>
@@ -51,19 +77,10 @@ const tear = `polygon(${[
       }
     </div>
 
-    <div class="radar">
-      <h3>No radar para 2027</h3>
-      <dl>
-        {
-          radar.map(([when, what]) => (
-            <div>
-              <dt class="caps">{when}</dt>
-              <dd>{what}</dd>
-            </div>
-          ))
-        }
-      </dl>
-    </div>
+    <h3 class="stamped">Estudando</h3>
+    <ul class="studying">
+      {studying.map((item) => <li>{item}</li>)}
+    </ul>
   </div>
 </section>
 
@@ -73,7 +90,7 @@ const tear = `polygon(${[
     position: relative;
   }
 
-  /* camada de sangue que aparece por baixo do rasgo */
+  /* camada carmesim que aparece por baixo do rasgo */
   section::before {
     content: '';
     position: absolute;
@@ -83,74 +100,148 @@ const tear = `polygon(${[
     transform: scaleX(-1);
   }
 
-  .paper {
-    --fg: var(--bg-ink);
-    --bg: var(--text-bone);
+  .sheet {
     position: relative;
     padding: clamp(4rem, 8vw, 7rem) var(--page);
-    background: var(--text-bone);
-    color: var(--bg-ink);
+    background: var(--grain) var(--surface-soot);
     clip-path: var(--shape);
-  }
-
-  .columns {
-    display: grid;
-    gap: 2.5rem clamp(2rem, 6vw, 6rem);
-    margin-top: clamp(1.5rem, 3vw, 2.5rem);
   }
 
   .stamped {
     width: fit-content;
-    margin-bottom: 1.25rem;
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
     padding: 0.15em 0.5em 0.25em;
     background: var(--accent-crimson);
-    color: var(--text-bone);
     rotate: -1.5deg;
   }
 
-  ul {
+  .groups {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(9.5rem, 100%), 1fr));
-    gap: 0.35rem 1.5rem;
+    gap: 0.5rem clamp(2rem, 4vw, 4rem);
+    margin-top: 2rem;
+  }
+
+  /* a faixa de 3rem embaixo de cada linha é da legenda, que assim nunca cobre outro ícone */
+  .icons {
+    --tile: 4.5rem;
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, var(--tile));
+    gap: 3rem 1rem;
+    margin-top: 1rem;
+    padding-bottom: 3rem;
+  }
+
+  .icons li {
+    position: relative;
+  }
+
+  button {
+    display: grid;
+    place-items: center;
+    width: var(--tile);
+    height: var(--tile);
+    padding: 0;
+    border: 2px solid var(--border-gutter);
+    background: var(--bg-ink);
+    box-shadow: 4px 4px 0 var(--border-gutter);
+    color: var(--text-bone);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  svg {
+    width: 60%;
+    height: 60%;
+    fill: currentColor;
+  }
+
+  .tip {
+    position: absolute;
+    left: 0;
+    z-index: 1;
+    padding-top: 10px;
+    visibility: hidden;
+  }
+
+  .tip .caps {
+    display: block;
+    width: max-content;
+    max-width: calc(100vw - 2 * var(--page));
+    padding: 0.3em 0.65em;
+    background: var(--text-bone);
+    color: var(--bg-ink);
+    font-stretch: 66%;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  /* sem trava de (hover: hover): no toque é este mesmo estado que abre a legenda */
+  li:is(:hover, :focus-within) > .tip {
+    visibility: visible;
+  }
+
+  li:is(:hover, :focus-within) > button {
+    border-color: var(--text-bone);
+    background: var(--text-bone);
+    color: var(--bg-ink);
+    box-shadow: 6px 6px 0 var(--accent-crimson);
+    transform: translate(-2px, -2px);
+  }
+
+  .studying {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.75rem;
+    margin-top: 1.25rem;
     font-size: var(--text-lead);
     font-weight: 600;
     font-stretch: 80%;
     line-height: 1.4;
   }
 
-  .wide {
-    grid-column: 1 / -1;
-  }
-
-  .radar {
-    margin-top: clamp(3rem, 6vw, 5rem);
-    padding: clamp(1.25rem, 2.6vw, 2.5rem);
-    background: var(--accent-plum);
-    color: var(--text-bone);
-  }
-
-  dl {
-    display: grid;
-    gap: 1.25rem clamp(1.5rem, 3vw, 3rem);
-    margin-top: 1.25rem;
-  }
-
-  dt {
-    color: var(--accent-plum-ink);
-  }
-
-  li::first-letter,
-  dd::first-letter {
-    text-transform: uppercase;
+  /* no celular a legenda longa parte da margem do grupo, senão sairia da tela */
+  @media (max-width: 47.99rem) {
+    .icons .long {
+      position: static;
+    }
   }
 
   @media (min-width: 48rem) {
-    .columns {
-      grid-template-columns: 5fr 3fr;
+    .groups {
+      grid-template-columns: auto 1fr;
     }
 
-    dl {
-      grid-template-columns: 4fr 5fr 3fr;
+    .groups > :first-child {
+      grid-column: 1 / -1;
+    }
+
+    .icons {
+      grid-template-columns: repeat(6, var(--tile));
+    }
+
+    .groups > :not(:first-child) .icons {
+      grid-template-columns: repeat(4, var(--tile));
+    }
+
+    .groups > :nth-child(2) .icons {
+      grid-template-columns: repeat(2, var(--tile));
+    }
+  }
+
+  @media (min-width: 76rem) {
+    .groups {
+      grid-template-columns: repeat(3, auto);
+      justify-content: space-between;
+    }
+
+    .groups > :first-child {
+      grid-column: auto;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    li:is(:hover, :focus-within) > button {
+      transform: none;
     }
   }
 </style>
