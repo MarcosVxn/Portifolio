@@ -46,7 +46,7 @@ const studying = [
     <div class="groups">
       {
         groups.map(({ title, items }) => (
-          <div>
+          <div style={{ '--n': items.length }}>
             <h4 class="caps">{title}</h4>
             <ul class="icons">
               {items.map(([id, label]) => (
@@ -106,18 +106,27 @@ const studying = [
   }
 
   .groups {
-    display: grid;
+    --tile: 4.5rem;
+    --gap: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
     gap: 0.5rem clamp(2rem, 4vw, 4rem);
     margin-top: 2rem;
   }
 
+  /* cada grupo tem a largura dos próprios ícones e quebra quando não cabe, mesmo com o texto ampliado */
+  .groups > div {
+    width: calc(var(--n) * (var(--tile) + var(--gap)) - var(--gap));
+    max-width: 100%;
+  }
+
   /* a faixa de 3rem embaixo de cada linha é da legenda, que assim nunca cobre outro ícone */
   .icons {
-    --tile: 4.5rem;
     position: relative;
     display: grid;
     grid-template-columns: repeat(auto-fill, var(--tile));
-    gap: 3rem 1rem;
+    gap: 3rem var(--gap);
     margin-top: 1rem;
     padding-bottom: 3rem;
   }
@@ -196,36 +205,14 @@ const studying = [
     }
   }
 
-  @media (min-width: 48rem) {
+  /* duas linhas no tablet: Back-end em cima, Front-end e Ferramentas embaixo */
+  @media (max-width: 75.99rem) {
     .groups {
-      grid-template-columns: auto 1fr;
+      justify-content: start;
     }
 
     .groups > :first-child {
-      grid-column: 1 / -1;
-    }
-
-    .icons {
-      grid-template-columns: repeat(6, var(--tile));
-    }
-
-    .groups > :not(:first-child) .icons {
-      grid-template-columns: repeat(4, var(--tile));
-    }
-
-    .groups > :nth-child(2) .icons {
-      grid-template-columns: repeat(2, var(--tile));
-    }
-  }
-
-  @media (min-width: 76rem) {
-    .groups {
-      grid-template-columns: repeat(3, auto);
-      justify-content: space-between;
-    }
-
-    .groups > :first-child {
-      grid-column: auto;
+      width: 100%;
     }
   }
 
