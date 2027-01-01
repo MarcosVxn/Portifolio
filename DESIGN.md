@@ -2,14 +2,16 @@
 name: MarcosVxn
 description: Portfólio em linguagem dark gothic, zine punk e HQ, em nanquim sobre preto.
 colors:
-  ink: "#070607"
-  ink-plum: "#130710"
-  plum: "#2A1326"
-  blood: "#8E0303"
-  bone: "#E8E2D4"
-  ash: "#A8A199"
-  blood-text: "#D8555A"
-  plum-text: "#A98BB8"
+  bg-ink: "#080708"
+  surface-soot: "#141114"
+  border-gutter: "#2B2428"
+  text-bone: "#E8E2D8"
+  text-ash: "#A69E96"
+  accent-crimson: "#8F161E"
+  accent-crimson-ink: "#C9363F"
+  accent-plum: "#4A2347"
+  accent-plum-ink: "#A785A6"
+  bridge-wine: "#5B1F33"
 typography:
   display:
     fontFamily: "'Grenze Gotisch Variable', serif"
@@ -48,44 +50,51 @@ spacing:
 
 ## Overview
 
-Uma página de HQ impressa barato: preto cheio, traço de nanquim em osso, um vermelho que só aparece onde algo se rompe. O clima vem do blackletter, da gravura anatômica e do papel rasgado.
+Uma página de HQ impressa barato: preto cheio, traço de gravura em osso, carmesim só onde algo se rompe ou pede ação. O clima vem do blackletter, da gravura anatômica e do papel rasgado.
 
-A ousadia fica em um lugar só: o hero, com duas mãos de gravura que se separam e um fio de sangue que arrebenta entre elas. O resto da página é quieto e legível, porque o recrutador precisa de 10 segundos.
+Posicionamento: Back-end & AI Engineering (Java, Spring Boot & Sistemas).
 
-**Motivo.** Teia em linha de nanquim nas divisórias e uma aranha pequena e original, em SVG com hachura, no contato. Nada lembra o Homem-Aranha: sem máscara, emblema ou padrão de traje.
+A ousadia fica em um lugar só: o hero, com duas mãos de gravura e um fio tenso entre elas. O resto da página é quieto e legível, porque o recrutador precisa de 10 segundos.
+
+**Motivo.** Um fio horizontal no hero e um fio vertical no contato, com uma viúva-negra original em linha branca de xilogravura. Sem teia. Nada lembra o Homem-Aranha: sem máscara, emblema ou padrão de traje.
 
 ## Colors
 
-Proporção: cerca de 72% ink, 18% bone, 7% blood, 3% plum.
+Proporção: cerca de 75% neutros escuros, 15% carmesim, 10% ameixa e ponte. Papel claro em área grande só no InduTime.
 
 | Token | Uso |
 |---|---|
-| `--ink` | Fundo da página |
-| `--ink-plum` | Fundo de painéis secundários |
-| `--plum` | Pequenas áreas chapadas |
-| `--blood` | Preenchimento, fio, sombra sólida. Nunca texto sobre ink |
-| `--bone` | Texto principal, traço, bordas, folhas de papel |
-| `--ash` | Texto secundário sobre ink |
-| `--blood-text` | Vermelho para texto sobre ink e ink-plum |
-| `--plum-text` | Roxo para texto sobre ink, ink-plum e plum |
+| `--bg-ink` | Fundo da página, ladrilho dos ícones |
+| `--surface-soot` | Painéis escuros, Stack e Contato |
+| `--border-gutter` | Borda de painel, marcas de registro, sombra dos ícones em repouso |
+| `--text-bone` | Texto principal, traço, folha do InduTime |
+| `--text-ash` | Texto secundário sobre ink e soot |
+| `--accent-crimson` | Preenchimento: etiqueta, botão principal, rasgo, sombra do InduTime, selo |
+| `--accent-crimson-ink` | Traço: fio do hero, sublinhado, ponto de status, ampulheta. Nunca texto |
+| `--accent-plum` | Fundo do radar e sombra do nome |
+| `--accent-plum-ink` | Rótulos discretos sobre ink e soot |
+| `--bridge-wine` | Ponte entre carmesim e ameixa, para quando os dois precisarem se encontrar. Ainda sem uso |
 
-Contraste medido (WCAG, mínimo de 4.5:1 para todo texto):
+Carmesim e ameixa não dividem o mesmo bloco. A exceção é o hero: etiqueta carmesim acima do nome com sombra ameixa.
 
-| Texto | ink | ink-plum | plum | blood | bone |
+Contraste medido (WCAG, mínimo de 4.5:1 para texto e 3:1 para traço):
+
+| Texto | bg-ink | surface-soot | accent-crimson | accent-plum | text-bone |
 |---|---|---|---|---|---|
-| bone | 15.66 | 15.26 | 13.33 | 7.51 | |
-| ash | 7.92 | 7.72 | 6.74 | 3.80 ✕ | 1.98 ✕ |
-| blood-text | 5.17 | 5.04 | 4.40 ✕ | 2.48 ✕ | 3.03 ✕ |
-| plum-text | 6.81 | 6.64 | 5.80 | 3.27 ✕ | 2.30 ✕ |
-| ink | | | | 2.08 ✕ | 15.66 |
-| blood | 2.08 ✕ | 2.03 ✕ | 1.77 ✕ | | 7.51 |
+| text-bone | 15.61 | 14.55 | 7.08 | 10.05 | |
+| text-ash | 7.62 | 7.10 | 3.46 ✕ | 4.90 | 2.05 ✕ |
+| accent-plum-ink | 6.27 | 5.85 | 2.85 ✕ | 4.04 ✕ | 2.49 ✕ |
+| accent-crimson-ink | 3.91 ✕ | 3.65 ✕ | 1.77 ✕ | 2.52 ✕ | 3.99 ✕ |
+| bg-ink | | | 2.20 ✕ | 1.55 ✕ | 15.61 |
+| accent-crimson | 2.20 ✕ | 2.05 ✕ | | 1.42 ✕ | 7.08 |
 
-Consequências: sobre `--blood` só entra `--bone`. Sobre `--bone` só entram `--ink`, `--ink-plum`, `--plum` e `--blood`. `--blood-text` não entra em `--plum`.
+Consequências: `--accent-crimson-ink` passa como traço, não como texto. Sobre `--accent-plum` os rótulos são `--text-bone`. Sobre `--text-bone` só entram `--bg-ink` e `--accent-crimson`.
 
 ## Typography
 
 - **Grenze Gotisch:** nome, títulos de seção e nomes de projeto. Sempre em caixa mista, porque blackletter em caixa alta não se lê.
 - **Archivo:** todo o resto. Legendas (stack do projeto, período, papel) em caixa alta condensada, `wdth` 62 a 75.
+- **Mono do sistema:** só GitHub e LinkedIn no hero. Nenhum arquivo de fonte a mais.
 - **Escala:** cinco degraus (`--text-display`, `--text-title`, `--text-lead`, `--text-body`, `--text-caption`). Só o nome do hero foge deles: é medido em `vw` para caber entre as pontas dos dedos.
 - Corpo de pelo menos 16px e medida de até 68 caracteres. Nenhum texto abaixo de 14px.
 
@@ -95,25 +104,28 @@ Página única. Os projetos formam uma página de HQ: painéis de tamanhos difer
 
 ```
 DESKTOP                                 CELULAR
-┌───────────────────────────────┐       ┌─────────┐
-│ mão ⟶    MarcosVxn    ⟵ mão  │       │    ⟵ mão│
-│           links               │       │MarcosVxn│
-├────── teia ───────────────────┤       │mão ⟶    │
+┌ PORTFÓLIO // N° 01 ── links ──┐       ┌─ topo ──┐
+│+        etiqueta             +│       │    ⟵ mão│
+│ mão ⟶   MarcosVxn     ⟵ mão  │       │── fio ──│
+│    └──────── fio ───────┘     │       │MarcosVxn│
+│        botão  links           │       │ botão   │
+│+          ROLE               +│       │mão ⟶    │
 │ ┌─────────────────┐ ┌───────┐ │       ├─────────┤
 │ │ InduTime        │ │ Rolls │ │       │InduTime │
-│ │                 │ │ Metal │ │       ├─────────┤
-│ ├──────────────┬──┴─┴───────┤ │       │Rolls    │
-│ │ Vitrinni     │ Jester     │ │       ├─────────┤
-│ ├──────────┬───┴────────────┤ │       │...      │
-│ │ Sense    │ FaleFácil      │ │       └─────────┘
-│ └──────────┴────────────────┘ │
-├──── papel rasgado (bone) ─────┤
-│ Stack: duas colunas           │
-│ No radar para 2027            │
-├───────────────────────────────┤
-│ Formação                      │
-├────── teia ───────────────────┤
+│ ├──────────────┬──┴─┴───────┤ │       ├─────────┤
+│ │ Vitrinni     │ Jester     │ │       │Rolls    │
+│ ├──────────┬───┴────────────┤ │       ├─────────┤
+│ │ Sense    │ FaleFácil      │ │       │...      │
+│ └──────────┴────────────────┘ │       └─────────┘
+├──── rasgo carmesim ───────────┤
+│ Stack: 3 grupos de ícones     │
+│ Estudando                     │
+├──── rasgo carmesim ───────────┤
+│ Formação     │ No radar 2027  │
+├──── rasgo discreto ───────────┤
 │ Contato            aranha     │
+├───────────────────────────────┤
+│ rodapé                        │
 └───────────────────────────────┘
 ```
 
@@ -121,31 +133,35 @@ Texto alinhado à esquerda. Só o hero é centrado, porque fica entre as duas m�
 
 ## Elevation & Depth
 
-Sem sombra difusa. Profundidade vem de borda de 3px em bone ou de sombra sólida deslocada. Retícula de pontos a cada 4px com `radial-gradient` e grão como tile estático, sem filtro ao vivo.
+Sem sombra difusa. Profundidade vem de borda ou de sombra sólida deslocada. Retícula de pontos a cada 4px com `radial-gradient` e grão como tile estático, sem filtro ao vivo.
 
 ## Shapes
 
-Sem raio. Um ou outro rasgo de papel com `clip-path` ou SVG. Hachura nas divisórias.
+Sem raio, menos no ponto de status. Rasgos de papel com `clip-path`, calculados no build por `src/components/tear.ts`.
 
 ## Components
 
-- **Painel:** borda de 3px em bone ou sombra sólida, nunca as duas. Hover com `translate(-4px,-4px)` e sombra `4px 4px 0 var(--blood)`, ou inversão ink/bone, ou inclinação de -0.6deg.
+- **Painel:** fundo soot e borda de 3px em gutter. InduTime em papel com sombra carmesim; Jester Vision com borda tracejada. Hover com `translate(-4px,-4px)` e sombra `4px 4px 0 var(--accent-crimson)`.
+- **Botão principal:** carmesim com sombra `4px 4px 0 var(--text-bone)`. No hover afunda 2px, sem transição.
+- **Ícone da Stack:** só o ícone em repouso. A legenda abre no hover, no foco e no toque, e a faixa embaixo de cada linha é reservada para ela. `aria-label` igual à legenda.
 - **Link de ação:** `:active` com `scale(.98)` em 100ms. `:focus-visible` com contorno sólido de 3px, visível em ink e em bone.
 - **Selo "em obras":** só no Jester Vision.
-- **Divisória:** teia desenhada conforme o scroll.
+- **Divisória:** rasgo carmesim em volta da Stack e rasgo discreto em gutter acima do Contato.
 
 Movimento:
 
-- Só `transform`, `opacity`, `clip-path` e `stroke-dashoffset`. Reveals rodam uma vez.
+- Só `transform`, `opacity`, `clip-path`. Reveals rodam uma vez.
+- Painéis de projeto entram inteiros, em 0,2s, assim que a borda de cima aparece. Texto nunca é recortado no meio do scroll.
 - Hover por CSS, 140ms `cubic-bezier(.23,1,.32,1)`, só em `(hover:hover) and (pointer:fine)`.
-- Hero: o CSS define o estado final e o GSAP anima a partir do inicial. Entrada de até 1.1s, que qualquer wheel, toque ou tecla conclui.
-- Movimento reduzido: tudo visível, sem deslocamento e sem fio.
+- Hero: o CSS define o estado final e o GSAP anima a partir do inicial. Entrada de até 1.1s, que qualquer wheel, toque ou tecla conclui. O fio estica com o scroll e arrebenta aos 30% do hero.
+- Aranha: desce na ponta do fio com o scroll, para e balança no máximo 2 graus, uma vez por chegada.
+- Movimento reduzido: tudo visível e sem deslocamento, com o fio parado.
 
 ## Do's and Don'ts
 
 **Fazer:** traço de gravura real em domínio público, com crédito. Um gesto forte no hero e silêncio no resto.
 
-**Não fazer:** blur, glow, neon, gradiente decorativo, vidro fosco, spotlight no mouse, bento grid com borda cinza de 1px, raio, ícone decorativo em quadradinho, emoji, formas flutuantes, scroll-jacking, personagem, logo ou arte protegida. Inter, Geist e Poppins. Fundo #09090B ou #030712.
+**Não fazer:** blur, glow, neon, gradiente decorativo, vidro fosco, spotlight no mouse, bento grid com borda cinza de 1px, raio, ícone decorativo, logo na cor da marca, teia em perspectiva, emoji, formas flutuantes, scroll-jacking, personagem, logo ou arte protegida. Inter, Geist e Poppins. Fundo #09090B ou #030712.
 
 ### Onde o pedido vence as skills
 
@@ -153,6 +169,6 @@ Movimento:
 |---|---|---|
 | design-taste-frontend | Pelo menos 8 seções | As 5 do conteúdo aprovado |
 | frontend-design | Evitar legendas em caixa alta | Legendas condensadas em caixa alta |
-| impeccable | Evitar sombra dura deslocada | Sombra sólida no hover |
+| impeccable | Evitar sombra dura deslocada | Sombra sólida no InduTime, no botão principal, nos ícones e no hover |
 | mobile-native | `100svh` no hero | `100dvh` |
 | emil-design-eng | `:active` com scale .97 em 160ms | scale .98 em 100ms |

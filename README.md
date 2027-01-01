@@ -1,6 +1,6 @@
 # Portfólio de Marcos Vinicius (MarcosVxn)
 
-Página única em Astro, TypeScript e CSS. A animação usa só GSAP com ScrollTrigger.
+Back-end & AI Engineering. Página única em Astro, TypeScript e CSS. A animação usa só GSAP com ScrollTrigger.
 
 ## Como rodar
 
@@ -29,9 +29,12 @@ O site abre em http://localhost:4321.
 | Para mudar | Arquivo |
 |---|---|
 | Projetos | `src/components/Projects.astro`, lista `projects` |
-| Stack e radar de 2027 | `src/components/Stack.astro` |
-| Formação e certificações | `src/components/Education.astro` |
+| Stack | `src/components/Stack.astro`, listas `groups` e `studying` |
+| Ícones da Stack | `src/components/icons.ts` |
+| Formação e radar de 2027 | `src/components/Education.astro` |
 | E-mail e links de contato | `src/components/Contact.astro` |
+| Topo e rodapé | `src/components/Topbar.astro` e `src/components/Footer.astro` |
+| Aranha | `src/assets/spider.svg`. Para usar PNG ou WebP, veja o comentário em `Contact.astro` |
 | Texto do hero e posição das mãos | `src/components/Hero.astro` |
 | Cores, fontes e tamanhos | `src/styles/global.css` |
 | Animações | `src/scripts/motion.ts` |
@@ -45,7 +48,15 @@ As duas são do Rijksmuseum e estão em domínio público (Public Domain Mark 1.
 - **Mão esquerda:** [Tekenvoorbeelden van armen en benen](https://www.rijksmuseum.nl/nl/collectie/object/Tekenvoorbeelden-van-armen-en-benen--97239db49782af806de445c02024ee5c), Pieter de Jode (I), 1629.
 - **Mão direita:** [Anatomie van de arm, de hand en de schouder](https://www.rijksmuseum.nl/nl/collectie/object/Anatomie-van-de-arm-de-hand-en-de-schouder--6146ccf6e16814ddda9ed916d4780109), Jacob van der Schley, a partir de desenho de Petrus Camper, 1762.
 
-A teia, a aranha e o favicon foram desenhados para este site.
+A aranha e o favicon foram desenhados para este site.
+
+## Créditos dos ícones
+
+- [Simple Icons](https://simpleicons.org) 16.42.0, CC0 1.0.
+- Java, MySQL e Docker: [Devicon](https://devicon.dev) 2.17.0, [licença MIT](https://github.com/devicons/devicon/blob/v2.17.0/LICENSE), © 2015 konpa.
+- Mockito: desenhado para este site.
+
+As marcas pertencem aos seus donos e aparecem só para identificar a tecnologia.
 
 ## Pendente
 
