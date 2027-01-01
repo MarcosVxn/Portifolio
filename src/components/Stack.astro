@@ -2,39 +2,55 @@
 import { icons } from './icons';
 import { tear } from './tear';
 
-// [ícone, legenda]. Em repouso só o ícone aparece; a legenda sai no hover, no foco e no toque.
-const groups: { title: string; items: [keyof typeof icons, string][] }[] = [
-  {
-    title: 'Back-end',
-    items: [
-      ['java', 'Java'],
-      ['spring', 'Spring Boot · Data JPA · Hibernate · Security · JWT'],
-      ['postgresql', 'PostgreSQL · SQL'],
-      ['mysql', 'MySQL · SQL'],
-      ['junit', 'JUnit 5'],
-      ['mockito', 'Mockito'],
-    ],
-  },
-  {
-    title: 'Front-end',
-    items: [
-      ['react', 'React'],
-      ['javascript', 'JavaScript'],
-    ],
-  },
-  {
-    title: 'Ferramentas',
-    items: [
-      ['maven', 'Maven'],
-      ['docker', 'Docker'],
-      ['actions', 'GitHub Actions'],
-      ['git', 'Git'],
-    ],
-  },
-];
+// [ícone, nome, legenda]. O nome curto fica sob o ícone; a legenda completa abre no hover, no foco e no toque.
+type Item = [id: keyof typeof icons, name: string, label?: string];
 
-const studying = [
-  'Python', 'FastAPI', 'Agentes de IA', 'RAG', 'LangChain', 'LangGraph', 'AWS (preparando CLF\u2011C02 e AIF\u2011C01)',
+const blocks: { title: string; groups: { title?: string; items: Item[] }[] }[] = [
+  {
+    title: 'Uso em projeto',
+    groups: [
+      {
+        title: 'Back-end',
+        items: [
+          ['java', 'Java'],
+          ['spring', 'Spring Boot', 'Spring Boot · Data JPA · Hibernate · Security · JWT'],
+          ['postgresql', 'PostgreSQL', 'PostgreSQL · SQL'],
+          ['mysql', 'MySQL', 'MySQL · SQL'],
+        ],
+      },
+      {
+        title: 'Front-end',
+        items: [
+          ['react', 'React'],
+          ['javascript', 'JavaScript'],
+        ],
+      },
+      {
+        title: 'Ferramentas',
+        items: [
+          ['maven', 'Maven'],
+          ['docker', 'Docker'],
+          ['actions', 'GH Actions', 'GitHub Actions'],
+          ['git', 'Git'],
+        ],
+      },
+    ],
+  },
+  {
+    title: 'Estudando',
+    groups: [
+      {
+        items: [
+          ['fastapi', 'FastAPI'],
+          ['agents', 'Agentes IA', 'Agentes de IA'],
+          ['rag', 'RAG'],
+          ['langchain', 'LangChain'],
+          ['langgraph', 'LangGraph'],
+          ['aws', 'AWS', 'AWS (preparando CLF\u2011C02 e AIF\u2011C01)'],
+        ],
+      },
+    ],
+  },
 ];
 ---
 
@@ -42,35 +58,35 @@ const studying = [
   <div class="sheet">
     <h2 id="stack-titulo">Stack</h2>
 
-    <h3 class="stamped">Uso em projeto</h3>
-    <div class="groups">
-      {
-        groups.map(({ title, items }) => (
-          <div style={{ '--n': items.length }}>
-            <h4 class="caps">{title}</h4>
-            <ul class="icons">
-              {items.map(([id, label]) => (
-                <li class:list={{ long: label.length > 20 }}>
-                  <button type="button" aria-label={label}>
-                    <svg viewBox={icons[id].box} aria-hidden="true">
-                      <path d={icons[id].d} />
-                    </svg>
-                  </button>
-                  <span class="tip" aria-hidden="true">
-                    <span class="caps">{label}</span>
-                  </span>
-                </li>
-              ))}
-            </ul>
+    {
+      blocks.map(({ title, groups }) => (
+        <>
+          <h3 class="stamped">{title}</h3>
+          <div class="groups">
+            {groups.map(({ title, items }) => (
+              <div style={{ '--n': items.length }}>
+                {title && <h4 class="caps">{title}</h4>}
+                <ul class="icons">
+                  {items.map(([id, name, label = name]) => (
+                    <li class:list={{ long: label.length > 20 }}>
+                      <button type="button" aria-label={label}>
+                        <svg viewBox={icons[id].box} aria-hidden="true">
+                          <path d={icons[id].d} />
+                        </svg>
+                      </button>
+                      <span class="name" aria-hidden="true">{name}</span>
+                      <span class="tip" aria-hidden="true">
+                        <span class="caps">{label}</span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
-        ))
-      }
-    </div>
-
-    <h3 class="stamped">Estudando</h3>
-    <ul class="studying">
-      {studying.map((item) => <li>{item}</li>)}
-    </ul>
+        </>
+      ))
+    }
   </div>
 </section>
 
@@ -121,14 +137,14 @@ const studying = [
     max-width: 100%;
   }
 
-  /* a faixa de 3rem embaixo de cada linha é da legenda, que assim nunca cobre outro ícone */
+  /* a faixa de 2.5rem embaixo de cada nome é da legenda, que assim nunca cobre outro ícone */
   .icons {
     position: relative;
     display: grid;
     grid-template-columns: repeat(auto-fill, var(--tile));
-    gap: 3rem var(--gap);
+    gap: 2.5rem var(--gap);
     margin-top: 1rem;
-    padding-bottom: 3rem;
+    padding-bottom: 2.5rem;
   }
 
   .icons li {
@@ -154,11 +170,25 @@ const studying = [
     fill: currentColor;
   }
 
+  .name {
+    display: block;
+    /* ocupa metade do vão de cada lado, então nomes vizinhos nunca se tocam */
+    margin: 0.625rem calc(var(--gap) / -2) 0;
+    color: var(--text-ash);
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    line-height: 1.3;
+    letter-spacing: 0.06em;
+    text-align: center;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
   .tip {
     position: absolute;
     left: 0;
     z-index: 1;
-    padding-top: 10px;
+    padding-top: 6px;
     visibility: hidden;
   }
 
@@ -179,23 +209,16 @@ const studying = [
     visibility: visible;
   }
 
+  li:is(:hover, :focus-within) > .name {
+    color: var(--text-bone);
+  }
+
   li:is(:hover, :focus-within) > button {
     border-color: var(--text-bone);
     background: var(--text-bone);
     color: var(--bg-ink);
     box-shadow: 6px 6px 0 var(--accent-crimson);
     transform: translate(-2px, -2px);
-  }
-
-  .studying {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem 1.75rem;
-    margin-top: 1.25rem;
-    font-size: var(--text-lead);
-    font-weight: 600;
-    font-stretch: 80%;
-    line-height: 1.4;
   }
 
   /* no celular a legenda longa parte da margem do grupo, senão sairia da tela */
@@ -206,7 +229,7 @@ const studying = [
   }
 
   /* duas linhas no tablet: Back-end em cima, Front-end e Ferramentas embaixo */
-  @media (max-width: 75.99rem) {
+  @media (max-width: 59.99rem) {
     .groups {
       justify-content: start;
     }
